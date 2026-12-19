@@ -10,18 +10,16 @@ Użytkownik dodaje stronę w Safari do ekranu początkowego (ikona = base64 `app
 - Odsłanianie = przytrzymanie karty (`ARM_MS`), przycisk „Przekaż dalej” oddzielony od karty.
 - UI po polsku. Grupa docelowa: ~7 osób, ~23 lata — humor tak, wulgarność/obraźliwe treści nie.
 - Szanuj `prefers-reduced-motion`.
-- Grają offline: każdy odczytuje kartę, telefon idzie na stół, dyskusja i głosowanie na żywo. Ekran po rundzie:
-  „Pokaż rozwiązanie” + „Nowa runda”; głosowanie w apce jest tylko opcją.
 - Impostorów zawsze mniej niż połowa (`maxImpostors`), impostor nigdy nie zaczyna mówić, „Przekaż dalej” odblokowuje
   się dopiero po odsłonięciu karty.
 
 ## Struktura JS
-- `CATEGORIES` (`fun:true` = pakiet 🍻 Imprezowe), `PAIRS` (tryb Undercover), teksty: `TAGLINES`, `IMP_QUIPS`,
-  `CREW_QUIPS`, `UC_QUIPS`, `TIPS`, `DARES`.
-- Ustawienia w localStorage `impostor.settings.v2` — zapisywane są **wyłączone** kategorie (`catsOff`), więc nowe
-  kategorie są domyślnie włączone. Historia wylosowanych haseł: `impostor.recent.v1` (`pickFresh`, bez powtórek).
-- Ekrany: `setup → reveal → discussion → vote → result`, przełączane `show(name)`.
-- Punkty: złapany → drużyna +1; pudło/remis → impostorzy +2; trafione hasło po złapaniu → impostorzy +3, drużyna −1.
+- Celowo BARDZO prosta: `setup → reveal → done`. Bez głosowania, punktów, timera i trybu imprezowego (użytkownik
+  tego nie chce — grają na żywo, telefon tylko rozdaje role).
+- `CATEGORIES` (`fun:true` = pakiet 😂 Śmieszne), `PAIRS` (tryb Undercover). Hasła: krótkie, rozpoznawalne dla
+  23-latków w PL, bez polityki/religii/wulgaryzmów.
+- localStorage `impostor.settings.v2` zapisuje WYŁĄCZONE kategorie (`catsOff`), więc nowe są domyślnie włączone.
+  Historia haseł `impostor.recent.v1` (`pickFresh`) — bez powtórek, dopóki pula się nie wyczerpie.
 
 ## Test
 `node --check` na wyciętym skrypcie + przejście całej rozgrywki w Playwright (oba tryby), zero błędów konsoli.
