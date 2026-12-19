@@ -410,8 +410,8 @@
 
   <!-- DISCUSSION -->
   <section id="discussion" class="screen flow">
-    <div class="big-emoji">💬</div>
-    <h2>Dyskusja</h2>
+    <div class="big-emoji">📵</div>
+    <h2>Odłóżcie telefon</h2>
     <p class="lead" id="discLead"></p>
     <div class="card-lite">
       <div class="eyebrow" style="margin-bottom:10px">Kolejność mówienia</div>
@@ -426,8 +426,11 @@
         <button id="timerReset">Reset</button>
       </div>
     </div>
+    <div class="card-lite" id="solution" style="display:none"></div>
     <div class="actions">
-      <button class="btn-primary" id="toVoteBtn">Głosowanie 🗳️</button>
+      <button class="btn-soft" id="solveBtn">👀 Pokaż rozwiązanie</button>
+      <button class="btn-primary" id="newRoundBtn">Nowa runda ↻</button>
+      <button class="btn-ghost" id="toVoteBtn">Głosowanie i punkty w telefonie</button>
     </div>
   </section>
 
@@ -471,51 +474,74 @@
 
   // fun:true = kategorie „imprezowe" (pakiet 🍻), reszta to pakiet 🧠 Klasyczne.
   const CATEGORIES = [
-    { id:"impreza", emoji:"🍻", name:"Impreza", fun:true, words:["Domówka","Kac gigant","Before","Afterparty","Bramkarz","Shot z cytryną","Beer pong","Kebab o 4 rano","Taksówka do domu","Wkurzony sąsiad","Playlista z 2016","Gra w butelkę","Selfie w lustrze w łazience","Ktoś płacze w kuchni","Last call","Zgubiony telefon","Taniec na stole","Jeszcze jeden i idziemy","Ostatni nocny autobus","Kolejka do toalety"] },
-    { id:"randki", emoji:"💘", name:"Randki", fun:true, words:["Tinder","Ghosting","Red flag","Situationship","Była dziewczyna","Były chłopak","Pierwsza randka","Randka w ciemno","Friendzone","Walentynki","Teściowa","Zaręczyny","Odczytane bez odpowiedzi","Swipe w prawo","Wspólne konto na Netflixie","Zazdrość","Love bombing","Musimy pogadać","Związek na odległość","Crush"] },
-    { id:"cringe", emoji:"😬", name:"Cringe", fun:true, words:["Wpadka na Zoomie","Wiadomość do złej osoby","„Ty też!” do kelnera","Machanie do nieznajomego","Potknięcie na prostej drodze","Zapomniane imię znajomego","Zdjęcie z gimnazjum","Pierwszy post na Facebooku","Głosówka na 5 minut","Nauczycielka spotkana w Biedronce","Mama komentuje na Facebooku","Pchanie drzwi z napisem „Ciągnij”","Chrapanie w pociągu","Lajk starego zdjęcia przy stalkowaniu","Śpiewanie na głos w słuchawkach","Pomylenie kogoś z kimś","Niewyciszony mikrofon","Żart, z którego nikt się nie śmieje"] },
-    { id:"studia", emoji:"🎓", name:"Studia", fun:true, words:["Sesja","Kolos","Poprawka","Warunek","Akademik","Stypendium","Wykład o 8 rano","Notatki od kolegi","Juwenalia","Promotor","Obrona","Kawa o 3 w nocy","Ściąga","Dziekanat","Erasmus","Praca napisana przez ChatGPT","Projekt grupowy","Jedna ogarnięta osoba w grupie","Wejściówka","Termin na wczoraj"] },
-    { id:"doroslosc", emoji:"💼", name:"Dorosłość", fun:true, words:["Podatki","PIT","Rachunek za prąd","ZUS","Rozmowa o pracę","LinkedIn","Kredyt na 30 lat","Kaucja za mieszkanie","Właściciel mieszkania","Umowa zlecenie","Pierwsza wypłata","Home office","Szybki call","Spotkanie, które mogło być mailem","Ból pleców","Lekarz rodzinny","Ubezpieczenie","Sprzątanie łazienki","Pranie w niedzielę","Budżet do dziesiątego"] },
-    { id:"polska", emoji:"🇵🇱", name:"Polskie klasyki", fun:true, words:["Janusz","Grażyna","Skarpetki do sandałów","Wąsy","Paragon z Biedronki","Kiełbasa z grilla","Wujek na weselu","Ciocia pyta o ślub","Pan z Żabki","Kolejka w urzędzie","Działka","Kremówka","Rosół w niedzielę","Meblościanka","Dywan na ścianie","Maluch","Kapcie dla gości","Reklamówka z reklamówkami","„Weź kurtkę, bo zimno”","Majówka"] },
-    { id:"memy", emoji:"💀", name:"Memy i internet", fun:true, words:["Skibidi","Rizz","Sigma","NPC","Brainrot","Rickroll","Influencer","Hejter","Podcast","Stream na Twitchu","TikTok o 3 w nocy","9 godzin przed ekranem","Doomscrolling","Grupa na Messengerze","Spoiler","Fake news","Hasztag","Bateria 2%","Unboxing","Komentarz pod zdjęciem mamy"] },
-    { id:"wesele", emoji:"💒", name:"Wesele", fun:true, words:["Oczepiny","Wujek z wódką","Pierwszy taniec","Poprawiny","Zespół weselny","Koperta","Tort weselny","„Gorzko, gorzko!”","Bramka dla młodej pary","Ciocia z ciastami","Welon","Bukiet","Świadek","Przemowa świadka","Kac na poprawinach","Weselny DJ","Rzucanie welonem","Taniec z krzesłem"] },
-    { id:"swieta", emoji:"🎄", name:"Święta", fun:true, words:["Choinka","Karp w wannie","Opłatek","Barszcz","Uszka","12 potraw","Kevin w telewizji","Prezent pod choinką","Sweter w renifery","Wigilia firmowa","Sylwester","Szampan o północy","Postanowienia noworoczne","Kolęda","Pierniki","Bałwan","Jemioła","Last Christmas","Sanki","Pytania od rodziny przy stole"] },
-    { id:"podroze", emoji:"✈️", name:"Podróże", fun:true, words:["Ryanair","Bagaż podręczny","All inclusive","Chorwacja","Zakopane","Krupówki","Parawan","Gofry nad morzem","Hostel","Airbnb","Paszport","Jet lag","Wycieczka szkolna","Kemping","Autostop","Lotnisko o 5 rano","Plaża nudystów","Pamiątka z Egiptu","Hiszpania","Mapa offline"] },
-    { id:"filmy", emoji:"🎬", name:"Filmy i seriale", fun:true, words:["Shrek","Titanic","Władca Pierścieni","Kevin sam w domu","Szybcy i wściekli","Gra o Tron","Stranger Things","Przyjaciele","Simpsonowie","Świat według Kiepskich","Ranczo","Squid Game","Breaking Bad","Kraina lodu","Toy Story","Barbie","Wiedźmin","Bridgerton","Love Island","M jak miłość"] },
-    { id:"muzyka", emoji:"🎵", name:"Muzyka", fun:true, words:["Taylor Swift","Sanah","Dawid Podsiadło","Quebonafide","Doda","Zenek Martyniuk","Eurowizja","Open'er","Disco polo","Karaoke","Teledysk","Spotify Wrapped","Playlista na imprezę","Perkusja","DJ","Koncert w deszczu","Gitara przy ognisku","Techno","Rap","Opera"] },
+    { id:"impreza", emoji:"🍻", name:"Impreza", fun:true, words:["Domówka","Kac gigant","Before","Afterparty","Bramkarz","Shot","Beer pong","Kebab o 4 rano","Taksówka do domu","Wkurzony sąsiad","Gra w butelkę","Selfie w lustrze","Kolejka do toalety","Last call","Zgubiony telefon","Taniec na stole","Ostatni nocny","Klub","Dress code","Wódka z colą","Aperol","Piwo z sokiem","Jägermeister","Szatnia","Parkiet","Karaoke o 2 w nocy","Pizza na kaca","Elektrolity","Urwany film","Relacja na Insta","Bulwary","Osiemnastka","Kawalerski","Panieński","Impreza w akademiku","Ognisko","Grill","Lód w wannie","Ktoś płacze w kuchni","Głośnik JBL"] },
+    { id:"randki", emoji:"💘", name:"Randki i związki", fun:true, words:["Tinder","Ghosting","Red flag","Green flag","Situationship","Była","Były","Pierwsza randka","Randka w ciemno","Friendzone","Walentynki","Teściowa","Zaręczyny","Pierścionek","Odczytane","Swipe w prawo","Wspólny Netflix","Zazdrość","Love bombing","„Musimy pogadać”","Związek na odległość","Crush","Pierwszy pocałunek","Rocznica","Kłótnia o nic","Poznanie rodziców","Wspólne mieszkanie","Bukiet róż","Kolacja przy świecach","Przerwa w związku","„Hej” o 2 w nocy","Stalkowanie byłej","Ślub","Para na Instagramie","Kto pierwszy napisze","Romantyczny spacer","Breakup","Toksyczny związek"] },
+    { id:"cringe", emoji:"😬", name:"Cringe", fun:true, words:["Wiadomość do złej osoby","Machanie do obcego","Zapomniane imię","Zdjęcie z gimnazjum","Stary post na Facebooku","Głosówka na 5 minut","Nauczycielka w Biedronce","Mama w komentarzach","Drzwi „Ciągnij”","Niewyciszony mikrofon","Żart bez śmiechu","„Ty też!” do kelnera","Potknięcie na prostej","Burczenie w brzuchu","Śpiewanie w słuchawkach","Lajk starego zdjęcia","Rozpięty rozporek","Szpinak w zębach","Pomylone imię partnera","Taniec taty na weselu","Przypadkowe połączenie wideo","Kelnerzy śpiewają sto lat","Nick z gimnazjum","Opis na GG","Selfie z dzióbkiem","Emo grzywka","Pierwsze wąsy","Zdjęcie z komunii","Odpowiedź „nawzajem”","Cisza w windzie"] },
+    { id:"studia", emoji:"🎓", name:"Studia", fun:true, words:["Sesja","Kolos","Poprawka","Warunek","Akademik","Stypendium","Wykład o 8 rano","Notatki od kolegi","Juwenalia","Promotor","Obrona","Ściąga","Dziekanat","Erasmus","ChatGPT","Projekt grupowy","Wejściówka","Deadline","USOS","Plan zajęć","Okienko","Legitymacja studencka","Zniżka studencka","Prezentacja w PowerPoincie","Praktyki","Magisterka","Kampus","Stołówka","Lektorat","Wrzesień poprawkowy","Ostatnia ławka","Kawa z automatu","Starosta roku","Wykładowca spóźnia się"] },
+    { id:"doroslosc", emoji:"💼", name:"Dorosłość i praca", fun:true, words:["Podatki","PIT","Rachunek za prąd","ZUS","Rozmowa o pracę","LinkedIn","Kredyt","Kaucja","Właściciel mieszkania","Umowa zlecenie","B2B","Pierwsza wypłata","Home office","Szybki call","Teams","Ból pleców","Lekarz rodzinny","Ubezpieczenie","Pranie","Lista zakupów","Excel","Korpo","Open space","Integracja firmowa","Urlop","L4","Nadgodziny","Szef","Spotkanie, które mogło być mailem","Mandat","Przegląd auta","Zmywarka","Poniedziałek rano","Pensja na koncie","Wypowiedzenie","Okres próbny"] },
+    { id:"mieszkanie", emoji:"🏠", name:"Mieszkanie", fun:true, words:["Współlokator","Brudne naczynia","Grafik sprzątania","Półka w lodówce","Ukradziony jogurt","Internet nie działa","Pralka o północy","Pleśń w łazience","Cieknący kran","Sąsiad z wiertarką","Remont u sąsiada","Kot współlokatora","Suszarka na pranie","Pusta rolka papieru","Kanapa z OLX","Paczkomat","Domofon","Klucze pod wycieraczką","Kwiatek, który usechł","Lampka z IKEA"] },
+    { id:"polska", emoji:"🇵🇱", name:"Polskie klasyki", fun:true, words:["Janusz","Grażyna","Skarpetki do sandałów","Wąsy","Paragon","Kiełbasa z grilla","Wujek","Ciocia pyta o ślub","Pan z Żabki","Kolejka w urzędzie","Działka","Kremówka","Rosół w niedzielę","Meblościanka","Dywan na ścianie","Maluch","Kapcie dla gości","Reklamówka z reklamówkami","„Weź kurtkę”","Majówka","Schabowy z ziemniakami","Blokowisko","Trzepak","Gazetka promocyjna","Hot-dog z Orlenu","Spóźnione PKP","Grill na balkonie","Imieniny","Bombonierka","Kompot","Ogórki kiszone","Babcia mówi „zjedz jeszcze”","Pan Tadeusz","Pierwsza komunia","Telewizor kineskopowy"] },
+    { id:"memy", emoji:"💀", name:"Memy i internet", fun:true, words:["Skibidi","Rizz","Sigma","NPC","Brainrot","Aura","Rickroll","Influencer","Hejter","Podcast","Twitch","TikTok","Doomscrolling","Grupa na Messengerze","Spoiler","Fake news","Bateria 1%","Unboxing","Mem z kotem","Emotka 💀","Story na Instagramie","Filtr na twarz","Vlog","Algorytm","Clickbait","Live","Giveaway","Kod rabatowy","Trend taneczny","Bombardiro Crocodilo","Hasło do Wi-Fi","Screenshot","Tryb samolotowy","Czas przed ekranem"] },
+    { id:"wesele", emoji:"💒", name:"Wesele", fun:true, words:["Oczepiny","Wujek z wódką","Pierwszy taniec","Poprawiny","Zespół weselny","Koperta","Tort weselny","„Gorzko, gorzko!”","Bramka dla młodej pary","Ciocia z ciastami","Welon","Bukiet","Świadek","Przemowa","DJ weselny","Rzucanie welonem","Taniec z krzesłem","Stół wiejski","Sala weselna","Fotobudka","Wódka na stole","Zabawy z balonem","„Jesteśmy na wczasach”","Ksiądz na weselu","Plan stołów"] },
+    { id:"swieta", emoji:"🎄", name:"Święta i okazje", fun:true, words:["Choinka","Karp w wannie","Opłatek","Barszcz","Uszka","12 potraw","Kevin w telewizji","Prezent pod choinką","Sweter w renifery","Wigilia firmowa","Sylwester","Szampan o północy","Postanowienia noworoczne","Kolęda","Pierniki","Jemioła","Last Christmas","Śmigus-dyngus","Pisanki","Święconka","Zajączek","Halloween","Andrzejki","Tłusty czwartek","Mikołajki","Prima aprilis","Urodziny","Tort ze świeczkami","Dzień Kobiet","Walentynki"] },
+    { id:"podroze", emoji:"✈️", name:"Podróże", fun:true, words:["Ryanair","Bagaż podręczny","All inclusive","Chorwacja","Zakopane","Krupówki","Parawan","Gofry nad morzem","Hostel","Airbnb","Paszport","Jet lag","Wycieczka szkolna","Kemping","Autostop","Lotnisko o 5 rano","Pamiątka z Egiptu","Hiszpania","Mapa offline","Kolonie","Bałtyk","Mazury","Żaglówka","Rejs","Wakacje last minute","Krem z filtrem","Spalone plecy","Przesiadka","Zgubiona walizka","Wizz Air","Interrail","Sopot","Hel","Tatry","Pendolino"] },
+    { id:"filmy", emoji:"🎬", name:"Filmy i seriale", fun:true, words:["Shrek","Titanic","Władca Pierścieni","Kevin sam w domu","Szybcy i wściekli","Gra o Tron","Stranger Things","Przyjaciele","Simpsonowie","Świat według Kiepskich","Ranczo","Squid Game","Breaking Bad","Kraina lodu","Toy Story","Barbie","Wiedźmin","Bridgerton","Love Island","M jak miłość","Harry Potter","Gwiezdne wojny","Spider-Man","Avengers","Król Lew","Piraci z Karaibów","Matrix","Kiler","Miś","Chłopaki nie płaczą","Pitbull","Rodzinka.pl","The Office","Wednesday","Top Model","Hotel Paradise","Rolki z TikToka","Oppenheimer"] },
+    { id:"muzyka", emoji:"🎵", name:"Muzyka", fun:true, words:["Taylor Swift","Sanah","Dawid Podsiadło","Quebonafide","Taco Hemingway","Mata","Doda","Zenek Martyniuk","Eurowizja","Open'er","Disco polo","Karaoke","Teledysk","Spotify Wrapped","Playlista","DJ","Koncert w deszczu","Gitara przy ognisku","Techno","Rap","Opera","Bad Bunny","Billie Eilish","Ed Sheeran","Queen","Michael Jackson","Akcent – Przekorny los","Dua Lipa","The Weeknd","Słuchawki","Głośnik","Festiwal","Pogo","Bis"] },
+    { id:"gwiazdy", emoji:"⭐", name:"Znani ludzie", fun:true, words:["Robert Lewandowski","Iga Świątek","Adam Małysz","Maryla Rodowicz","Magda Gessler","Kuba Wojewódzki","Friz","Robert Kubica","Krzysztof Ibisz","Martyna Wojciechowska","Kim Kardashian","Elon Musk","Cristiano Ronaldo","Messi","Beyoncé","MrBeast","Shakira","Rihanna","Leonardo DiCaprio","Brad Pitt","Margot Robbie","Tom Holland","Keanu Reeves","Gordon Ramsay","Bear Grylls","Kopernik","Maria Skłodowska-Curie","Chopin","Mark Zuckerberg","Steve Jobs","Albert Einstein","Królowa Elżbieta"] },
+    { id:"marki", emoji:"🛍️", name:"Marki i sklepy", fun:true, words:["IKEA","Lidl","Biedronka","Żabka","Allegro","Vinted","OLX","McDonald's","KFC","Starbucks","Apple","Samsung","Tesla","Red Bull","Monster","Coca-Cola","Nike","Adidas","Zara","H&M","Uber","Bolt","Glovo","Pyszne.pl","InPost","Orlen","Lego","Nutella","Rossmann","Decathlon","Pepco","Action","Shein","Temu","Duolingo"] },
+    { id:"gry", emoji:"🎮", name:"Gry", fun:true, words:["Minecraft","FIFA","GTA","Counter-Strike","League of Legends","Fortnite","Among Us","Wiedźmin 3","The Sims","Mario Kart","Pokémon","Tetris","Snake na Nokii","Monopoly","Uno","Jenga","Kalambury","Państwa-miasta","Twister","Chińczyk","Poker","Scrabble","Statki","Mafia","Prawda czy wyzwanie","PlayStation","Pegasus","Tamagotchi","Kółko i krzyżyk","Makao","Roblox","Angry Birds","Subway Surfers","Simsy"] },
 
-    { id:"zwierzeta", emoji:"🐾", name:"Zwierzęta", words:["Słoń","Pingwin","Krokodyl","Wiewiórka","Jeż","Delfin","Nietoperz","Żyrafa","Ośmiornica","Chomik","Sowa","Rekin","Motyl","Ślimak","Kangur","Panda","Wilk","Foka","Bóbr","Meduza","Papuga","Żaba","Leniwiec","Kapibara","Alpaka"] },
-    { id:"jedzenie", emoji:"🍕", name:"Jedzenie", words:["Pizza","Sushi","Naleśniki","Lody","Kebab","Pierogi","Czekolada","Arbuz","Awokado","Spaghetti","Hamburger","Zupa pomidorowa","Popcorn","Ser pleśniowy","Ketchup","Musztarda","Kawa","Herbata","Sok pomarańczowy","Bigos","Żurek","Gofry","Chipsy","Cukierek","Guma do żucia","Zapiekanka","Ramen"] },
-    { id:"miejsca", emoji:"📍", name:"Miejsca", words:["Plaża","Góry","Biblioteka","Szpital","Lotnisko","Zoo","Kino","Supermarket","Siłownia","Basen","Cmentarz","Muzeum","Stacja benzynowa","Kościół","Więzienie","Zamek","Pustynia","Dżungla","Wieża Eiffla","Egipt","Antarktyda","Kosmos","Park rozrywki","Pociąg","Metro"] },
-    { id:"przedmioty", emoji:"🔑", name:"Przedmioty", words:["Parasol","Okulary","Klucze","Portfel","Ładowarka","Poduszka","Szczoteczka do zębów","Nożyczki","Latarka","Zegarek","Plecak","Kubek","Świeca","Lustro","Wentylator","Odkurzacz","Pralka","Młotek","Śrubokręt","Taśma klejąca","Długopis","Gumka do włosów"] },
-    { id:"technologia", emoji:"💻", name:"Technologia", words:["Smartfon","Laptop","Słuchawki","Konsola","Dron","Robot","Sztuczna inteligencja","Bluetooth","Wi-Fi","Kod QR","USB","Ekran dotykowy","Kamera","Głośnik","Powerbank"] },
-    { id:"zawody", emoji:"👷", name:"Zawody", words:["Lekarz","Strażak","Policjant","Nauczyciel","Pilot","Kucharz","Fryzjer","Programista","Aktor","Piłkarz","Dentysta","Weterynarz","Astronauta","Detektyw","Ogrodnik","Listonosz","Kelner","Sędzia"] },
-    { id:"rozrywka", emoji:"🎮", name:"Rozrywka", words:["Netflix","Harry Potter","Star Wars","Minecraft","Cyrk","Koncert","Teatr","Komiks","Puzzle","Szachy","Karty do gry","Fajerwerki","Balon","Prezent","Tort urodzinowy","Escape room"] },
-    { id:"natura", emoji:"🌿", name:"Natura", words:["Tęcza","Burza","Śnieg","Wulkan","Wodospad","Kaktus","Grzyb","Liść","Płatek śniegu","Błyskawica","Mgła","Tornado","Kometa","Zorza polarna","Jaskinia"] },
-    { id:"sport", emoji:"⚽", name:"Sport", words:["Piłka nożna","Koszykówka","Tenis","Narciarstwo","Boks","Joga","Skoki narciarskie","Wspinaczka","Surfing","Bieganie","Siatkówka","Padel","Siłownia o 6 rano"] },
-    { id:"postaci", emoji:"🧛", name:"Postaci", words:["Mikołaj","Wampir","Zombie","Superbohater","Pirat","Ninja","Klaun","Czarodziej","Kosmita","Duch","Rycerz","Syrenka"] },
-    { id:"transport", emoji:"🚗", name:"Transport", words:["Samolot","Rower","Łódź podwodna","Rakieta","Traktor","Hulajnoga","Balon na ogrzane powietrze","Motocykl","Helikopter","Statek"] },
-    { id:"rozne", emoji:"🎲", name:"Różne", words:["Miłość","Sen","Urodziny","Wesele","Wakacje","Poniedziałek","Egzamin","Korek uliczny","Kwarantanna","Selfie","Plotka","Randka"] }
+    { id:"zwierzeta", emoji:"🐾", name:"Zwierzęta", words:["Słoń","Pingwin","Krokodyl","Wiewiórka","Jeż","Delfin","Nietoperz","Żyrafa","Ośmiornica","Chomik","Sowa","Rekin","Motyl","Ślimak","Kangur","Panda","Wilk","Foka","Bóbr","Meduza","Papuga","Żaba","Leniwiec","Kapibara","Alpaka","Flaming","Szop pracz","Komar","Karaluch","Mops","Kot sąsiadów","Gołąb","Lama","Hipopotam","Pies na spacerze"] },
+    { id:"jedzenie", emoji:"🍕", name:"Jedzenie", words:["Pizza hawajska","Sushi","Naleśniki","Lody","Kebab","Pierogi ruskie","Czekolada","Arbuz","Awokado","Spaghetti","Hamburger","Pomidorówka","Popcorn","Ser pleśniowy","Ketchup","Kawa","Bigos","Żurek","Gofry","Chipsy","Zapiekanka","Ramen","Schabowy","Mielony","Gołąbki","Flaki","Placki ziemniaczane","Oscypek","Obwarzanek","Pączek","Sernik","Szarlotka","Tiramisu","Ptasie mleczko","Prince Polo","Tymbark","Frytki","Nuggetsy","Tosty","Jajecznica","Owsianka","Hummus","Tortilla"] },
+    { id:"miejsca", emoji:"📍", name:"Miejsca", words:["Plaża","Góry","Biblioteka","Szpital","Lotnisko","Zoo","Kino","Supermarket","Siłownia","Basen","Muzeum","Stacja benzynowa","Więzienie","Zamek","Pustynia","Dżungla","Wieża Eiffla","Egipt","Antarktyda","Kosmos","Park rozrywki","Metro","Dworzec","Sauna","Aquapark","Galeria handlowa","Myjnia samochodowa","Las","Kręgielnia","Escape room","Fryzjer","Apteka","Poczta","Jaskinia"] },
+    { id:"przedmioty", emoji:"🔑", name:"Przedmioty", words:["Parasol","Okulary","Klucze","Portfel","Ładowarka","Poduszka","Szczoteczka do zębów","Nożyczki","Latarka","Zegarek","Plecak","Kubek","Świeca","Lustro","Wentylator","Odkurzacz","Pralka","Młotek","Taśma klejąca","Długopis","Gumka do włosów","Pilot do telewizora","Otwieracz do piwa","Suszarka do włosów","Żelazko","Termos","Zapalniczka","Śpiwór","Hulajnoga","Deska do krojenia","Prostownica","Kalendarz","Słoik"] },
+    { id:"technologia", emoji:"💻", name:"Technologia", words:["Smartfon","Laptop","Słuchawki","Konsola","Dron","Robot","Sztuczna inteligencja","Bluetooth","Wi-Fi","Kod QR","Pendrive","Ekran dotykowy","Kamerka","Powerbank","AirPodsy","Smartwatch","Hasło","Aktualizacja","Captcha","Wirus komputerowy","Drukarka","Klawiatura","Myszka","Router","VR"] },
+    { id:"zawody", emoji:"👷", name:"Zawody", words:["Lekarz","Strażak","Policjant","Nauczyciel","Pilot","Kucharz","Fryzjer","Programista","Aktor","Piłkarz","Dentysta","Weterynarz","Astronauta","Detektyw","Ogrodnik","Listonosz","Kelner","Sędzia","Barman","Kurier","Influencer","Ratownik","Hydraulik","Stewardessa","Tatuażysta","Kierowca Ubera","Trener personalny","Youtuber","Kasjer","Prezenter pogody"] },
+    { id:"rozrywka", emoji:"🎪", name:"Rozrywka", words:["Cyrk","Koncert","Teatr","Komiks","Puzzle","Szachy","Karty do gry","Fajerwerki","Balon","Tort urodzinowy","Escape room","Bowling","Paintball","Gokarty","Trampoliny","Kręgle","Bilard","Lunapark","Rollercoaster","Kino plenerowe","Stand-up","Quiz w pubie"] },
+    { id:"natura", emoji:"🌿", name:"Natura i pogoda", words:["Tęcza","Burza","Śnieg","Wulkan","Wodospad","Kaktus","Grzyb","Liść","Błyskawica","Mgła","Tornado","Kometa","Zorza polarna","Jaskinia","Upał","Gołoledź","Ulewa","Kleszcz","Pokrzywa","Zachód słońca","Pełnia księżyca","Trzęsienie ziemi","Ognisko","Kamień"] },
+    { id:"sport", emoji:"⚽", name:"Sport", words:["Piłka nożna","Koszykówka","Tenis","Narciarstwo","Boks","Joga","Skoki narciarskie","Wspinaczka","Surfing","Bieganie","Siatkówka","Padel","Siłownia o 6 rano","Maraton","Formuła 1","Kajaki","Snowboard","Pływanie","Crossfit","Rolki","Lekkoatletyka","Ping-pong","Darts","Szachy","MMA","Rzut karny"] },
+    { id:"postaci", emoji:"🧛", name:"Postaci", words:["Mikołaj","Wampir","Zombie","Superbohater","Pirat","Ninja","Klaun","Czarodziej","Kosmita","Duch","Rycerz","Syrenka","Batman","Spider-Man","Shrek","Pikachu","Myszka Miki","Smerf","Gandalf","Darth Vader","Joker","Yoda","Hulk","Elsa","Pan Kleks","Reksio","Bolek i Lolek"] },
+    { id:"transport", emoji:"🚗", name:"Transport", words:["Samolot","Rower","Łódź podwodna","Rakieta","Traktor","Hulajnoga elektryczna","Balon","Motocykl","Helikopter","Statek","Tramwaj","Autobus nocny","Taksówka","Pociąg","Kolejka górska","Gondola","Limuzyna","Kamper","Melex","Wyciąg narciarski"] },
+    { id:"rozne", emoji:"🎲", name:"Różne", words:["Miłość","Sen","Urodziny","Wakacje","Poniedziałek","Egzamin","Korek uliczny","Selfie","Plotka","Randka","Déjà vu","Kac moralny","Prokrastynacja","Szczęście","Strach","Nuda","Pierwszy dzień szkoły","Przeprowadzka","Spóźnienie","Niespodzianka","Tajemnica","Plan B","Lenistwo","Nostalgia"] }
   ];
   const LEGACY_IDS = ["zwierzeta","jedzenie","miejsca","przedmioty","technologia","zawody","rozrywka","natura","sport","postaci","transport","rozne"];
 
   // Pary dla trybu Undercover: podobne, ale różne słowa.
   const PAIRS = [
-    ["Kawa","Herbata"],["Pies","Kot"],["Lato","Zima"],["Piwo","Wino"],["Morze","Jezioro"],["Rower","Motocykl"],
-    ["Lew","Tygrys"],["Jabłko","Gruszka"],["Skrzypce","Wiolonczela"],["Ołówek","Długopis"],["Truskawka","Malina"],
-    ["Śnieg","Deszcz"],["Samolot","Helikopter"],["Krokodyl","Aligator"],["Masło","Margaryna"],["Gitara","Ukulele"],
-    ["Wilk","Lis"],["Autobus","Tramwaj"],["Ocean","Rzeka"],["Poduszka","Kołdra"],["Zamek","Pałac"],["Cytryna","Limonka"],
-    ["Naleśnik","Gofr"],["Sok","Lemoniada"],["Telefon","Tablet"],["Kubek","Filiżanka"],["Kanapa","Fotel"],
-    ["Motyl","Ćma"],["Żaba","Ropucha"],["Sowa","Orzeł"],["Delfin","Rekin"],["Wiśnia","Czereśnia"],["Czekolada","Karmel"],
-    ["Pizza","Zapiekanka"],["Lody","Sorbet"],["Góra","Wzgórze"],["Las","Park"],["Księżyc","Słońce"],["Gwiazda","Planeta"],
-    ["Chleb","Bułka"],["Ser","Twaróg"],["Marchew","Pietruszka"],["Deska surfingowa","Narty"],["Skarpetki","Rękawiczki"],
-    ["Biedronka","Lidl"],["Żabka","Stacja benzynowa"],["Kebab","Burger"],["Wódka","Piwo"],["Disco polo","Techno"],
-    ["Sesja","Matura"],["Juwenalia","Sylwester"],["Netflix","YouTube"],["Messenger","WhatsApp"],["TikTok","Instagram"],
-    ["Ryanair","Wizz Air"],["Zakopane","Sopot"],["Teściowa","Babcia"],["Szef","Promotor"],["Kawa","Energetyk"],
-    ["Domówka","Klub"],["Ghosting","Friendzone"],["Randka","Rozmowa o pracę"],["Wesele","Komunia"],["Kac","Poniedziałek"],
-    ["Kremówka","Pączek"],["Shrek","Kevin sam w domu"],["Karp","Śledź"],["Uber","Taksówka"],["Tinder","Instagram"],
-    ["Wujek na weselu","Ciocia na imieninach"],["Akademik","Hostel"],["Siłownia","Basen"],["Spotify","Radio"],
-    ["Bramkarz","Ochroniarz"],["Kac","Grypa"],["Choinka","Palma"]
+    ["Kawa","Herbata"],["Pies","Kot"],["Lato","Zima"],["Piwo","Wino"],["Morze","Jezioro"],["Rower","Hulajnoga"],
+    ["Lew","Tygrys"],["Jabłko","Gruszka"],["Ołówek","Długopis"],["Truskawka","Malina"],["Śnieg","Deszcz"],
+    ["Samolot","Helikopter"],["Krokodyl","Aligator"],["Masło","Margaryna"],["Gitara","Ukulele"],["Wilk","Lis"],
+    ["Autobus","Tramwaj"],["Poduszka","Kołdra"],["Zamek","Pałac"],["Cytryna","Limonka"],["Naleśnik","Gofr"],
+    ["Telefon","Tablet"],["Kubek","Filiżanka"],["Kanapa","Fotel"],["Motyl","Ćma"],["Żaba","Ropucha"],
+    ["Delfin","Rekin"],["Wiśnia","Czereśnia"],["Lody","Sorbet"],["Księżyc","Słońce"],["Chleb","Bułka"],
+    ["Ser","Twaróg"],["Skarpetki","Rękawiczki"],["Kino","Teatr"],["Szachy","Warcaby"],["Las","Park"],
+    ["Pierogi","Uszka"],["Schabowy","Mielony"],["Rosół","Pomidorówka"],["Sernik","Szarlotka"],["Pączek","Faworki"],
+    ["Barszcz","Żurek"],["Kebab","Zapiekanka"],["Kebab","Burger"],["Pizza","Lasagne"],["Sushi","Ramen"],
+    ["Frytki","Chipsy"],["Nutella","Masło orzechowe"],["Kremówka","Napoleonka"],["Karp","Śledź"],
+    ["Piwo","Cydr"],["Wódka","Whisky"],["Aperol","Prosecco"],["Kawa","Energetyk"],["Red Bull","Monster"],
+    ["Coca-Cola","Pepsi"],["McDonald's","KFC"],["Biedronka","Lidl"],["Żabka","Orlen"],["IKEA","Castorama"],
+    ["Zara","H&M"],["Nike","Adidas"],["Allegro","Vinted"],["Uber","Bolt"],["Glovo","Pyszne.pl"],
+    ["Apple","Samsung"],["Ryanair","Wizz Air"],["PKP","Flixbus"],["Paczkomat","Kurier"],
+    ["Domówka","Klub"],["Domówka","Grill"],["Wesele","Komunia"],["Wesele","Osiemnastka"],["Kawalerski","Panieński"],
+    ["Ślub","Zaręczyny"],["Teściowa","Babcia"],["Wujek na weselu","Ciocia na imieninach"],["Kac","Grypa"],
+    ["Kac","Poniedziałek"],["Bramkarz","Ochroniarz"],["Before","Afterparty"],["Karaoke","Kalambury"],
+    ["Ghosting","Friendzone"],["Tinder","Randka w ciemno"],["Randka","Rozmowa o pracę"],["Była","Crush"],
+    ["Pierwsza randka","Pierwszy dzień w pracy"],["Walentynki","Rocznica"],
+    ["Sesja","Matura"],["Kolos","Kartkówka"],["Promotor","Wychowawczyni"],["Szef","Promotor"],["Akademik","Internat"],
+    ["Erasmus","Kolonie"],["Juwenalia","Sylwester"],["Home office","L4"],["Excel","PowerPoint"],["Teams","Zoom"],
+    ["Netflix","YouTube"],["Netflix","Disney+"],["YouTube","Twitch"],["TikTok","Instagram"],["Messenger","WhatsApp"],
+    ["Spotify","Radio"],["Snapchat","BeReal"],["Facebook","LinkedIn"],
+    ["Zakopane","Karpacz"],["Sopot","Władysławowo"],["Chorwacja","Grecja"],["Egipt","Turcja"],["Paryż","Londyn"],
+    ["Hostel","Kemping"],["Hotel","Airbnb"],["Mazury","Bałtyk"],["Narty","Snowboard"],
+    ["Siłownia","Basen"],["Joga","Pilates"],["Bieganie","Rower"],["Piłka nożna","Futsal"],["Tenis","Padel"],
+    ["Koncert","Festiwal"],["Open'er","Juwenalia"],["Disco polo","Techno"],["Taco Hemingway","Mata"],["Sanah","Doda"],
+    ["Lewandowski","Messi"],["Shrek","Kevin sam w domu"],["Harry Potter","Władca Pierścieni"],["Gra o Tron","Wiedźmin"],
+    ["Kiepscy","Ranczo"],["Spider-Man","Batman"],["Kraina lodu","Król Lew"],
+    ["Minecraft","Roblox"],["FIFA","Fortnite"],["Monopoly","Eurobiznes"],["Uno","Makao"],["Jenga","Domino"],
+    ["Kalambury","Państwa-miasta"],["PlayStation","Xbox"],["Tamagotchi","Pegasus"],
+    ["Choinka","Palma wielkanocna"],["Wigilia","Wielkanoc"],["Sylwester","Andrzejki"],["Mikołaj","Zajączek"],
+    ["Halloween","Prima aprilis"],["Urodziny","Imieniny"],["Janusz","Grażyna"],["Działka","Ogródek"],
+    ["Współlokator","Sąsiad"],["Pralka","Zmywarka"],["Odkurzacz","Mop"],["Zakupy","Sprzątanie"]
   ];
 
   const TAGLINES = [
@@ -576,7 +602,7 @@
   const LS_KEY = "impostor.settings.v2", RECENT_KEY = "impostor.recent.v1";
 
   const settings = {
-    players: 7, impostors: 2, hint: false, timerMin: 0, mode: "classic", clueRounds: 2, party: true,
+    players: 7, impostors: 2, hint: false, timerMin: 0, mode: "classic", clueRounds: 2, party: false,
     cats: new Set(CATEGORIES.map(c => c.id)),
     names: Array(MAX_PLAYERS).fill("")
   };
@@ -657,7 +683,7 @@
     }
     const it = rand(fresh);
     recent.push(keyOf(it));
-    if (recent.length > 600) recent = recent.slice(-600);
+    if (recent.length > 1500) recent = recent.slice(-1500);
     try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch (e) {}
     return it;
   }
@@ -811,6 +837,7 @@
     });
     $("starter").innerHTML = `Zaczyna <b>${nm(state.turnOrder[0])}</b>`;
     $("tip").textContent = "💡 " + rand(TIPS);
+    $("solution").style.display = "none"; $("solveBtn").style.display = "";
     setupTimer();
   }
 
@@ -992,6 +1019,16 @@
   $("advanceBtn").addEventListener("click", advance);
   $("closeBtn").addEventListener("click", goSetup);
   $("toVoteBtn").addEventListener("click", renderVote);
+  $("newRoundBtn").addEventListener("click", startRound);
+  $("solveBtn").addEventListener("click", () => {
+    const uc = settings.mode === "undercover", many = settings.impostors > 1, cat = catById(state.catId);
+    const role = uc ? (many ? "Inne słowo mieli" : "Inne słowo miał(a)") : (many ? "Impostorami byli" : "Impostorem był(a)");
+    $("solution").innerHTML = `<div class="reveal-line">${role}: <b>${impostorList()}</b></div>
+      <div class="reveal-line" style="margin-top:6px">` + (uc
+        ? `Słowo drużyny: <span class="w">${esc(state.word)}</span> · inne: <b>${esc(state.altWord)}</b>`
+        : `Hasło: <span class="w">${esc(state.word)}</span> <span style="opacity:.6">(${catLabel(cat)})</span>`) + `</div>`;
+    $("solution").style.display = ""; $("solveBtn").style.display = "none";
+  });
   $("voteBack").addEventListener("click", () => { renderDiscussion(); show("discussion"); });
   $("nextBtn").addEventListener("click", startRound);
   $("resultSettingsBtn").addEventListener("click", goSetup);
