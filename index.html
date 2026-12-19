@@ -22,7 +22,6 @@
     --line: rgba(255,255,255,.09);
     --line-2: rgba(255,255,255,.14);
     --panel: rgba(255,255,255,.045);
-    --panel-hi: rgba(255,255,255,.08);
     --magenta: #e0479b;
     --purple: #8b3fd4;
     --violet: #b9a7ff;
@@ -48,6 +47,13 @@
   }
   body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
     background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.45) 100%); }
+  /* slow drifting aura — atmosphere only, kept dim so nothing glows in a dark room */
+  body::after { content: ""; position: fixed; inset: -25%; pointer-events: none; z-index: -1;
+    background:
+      radial-gradient(38% 32% at 28% 30%, rgba(139,63,212,.15), transparent 70%),
+      radial-gradient(34% 30% at 72% 72%, rgba(224,71,155,.11), transparent 70%);
+    animation: drift 22s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(5%, -4%) rotate(10deg); } }
 
   .app { position: relative; width: 100%; max-width: 480px; min-height: 100dvh;
          padding: max(14px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
@@ -62,12 +68,16 @@
   /* ---------- Setup ---------- */
   #setup { overflow-y: auto; scrollbar-width: none; }
   #setup::-webkit-scrollbar { display: none; }
-  .brand { text-align: center; padding: 16px 0 4px; }
-  .brand .mark { font-size: 46px; line-height: 1; filter: drop-shadow(0 6px 16px rgba(224,71,155,.35)); }
-  .brand h1 { margin: 6px 0 4px; font-size: clamp(38px, 12vw, 50px); font-weight: 800; letter-spacing: 3px;
-    background: linear-gradient(100deg, var(--violet), var(--magenta) 70%); -webkit-background-clip: text;
-    background-clip: text; -webkit-text-fill-color: transparent; }
-  .brand .tagline { margin: 2px 0 0; }
+  .brand { text-align: center; padding: 18px 0 4px; }
+  .brand .mark { font-size: 48px; line-height: 1; display: inline-block;
+    filter: drop-shadow(0 6px 16px rgba(224,71,155,.35)); animation: bob 3.2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px) rotate(-4deg); } }
+  .brand h1 { margin: 6px 0 4px; font-size: clamp(40px, 12.5vw, 54px); font-weight: 900; letter-spacing: 4px;
+    background: linear-gradient(100deg, var(--violet) 0%, var(--magenta) 38%, #ffd6ee 50%, var(--magenta) 62%, var(--violet) 100%);
+    background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmer 7s linear infinite; }
+  @keyframes shimmer { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+  .brand .tagline { margin: 4px 0 0; min-height: 14px; }
 
   .controls { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
@@ -76,10 +86,11 @@
   .p-title { font-size: 15px; font-weight: 650; color: rgba(237,236,244,.92); }
   .p-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .stepper .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
-  .stepper .value { font-family: var(--mono); font-size: 34px; font-weight: 700; min-width: 60px; text-align: center; }
-  .rnd { width: 52px; height: 52px; border-radius: 15px; border: 1px solid var(--line-2); background: rgba(255,255,255,.06);
-    color: #fff; font-size: 24px; font-weight: 600; cursor: pointer; display: grid; place-items: center;
+  .stepper .value { font-family: var(--mono); font-size: 32px; font-weight: 700; min-width: 44px; text-align: center; }
+  .rnd { width: 44px; height: 44px; border-radius: 13px; border: 1px solid var(--line-2); background: rgba(255,255,255,.06);
+    color: #fff; font-size: 22px; font-weight: 600; cursor: pointer; display: grid; place-items: center;
     transition: transform .12s, background .12s; }
   .rnd:active { transform: scale(.9); background: rgba(255,255,255,.14); }
   .rnd:disabled { opacity: .3; }
@@ -105,23 +116,25 @@
   .collapse { display: none; }
   .collapse.open { display: block; }
 
+  .packs { display: flex; gap: 6px; margin-top: 12px; }
+  .packs button { flex: 1; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink);
+    font-family: inherit; font-size: 13px; font-weight: 700; padding: 10px 4px; border-radius: 12px; cursor: pointer; transition: .15s; }
+  .packs button.on { background: linear-gradient(90deg, rgba(139,63,212,.6), rgba(224,71,155,.6)); border-color: transparent; color: #fff; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
   .chip { border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--muted); font-family: inherit;
-    font-size: 12.5px; font-weight: 600; padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: .15s; }
+    font-size: 12.5px; font-weight: 600; padding: 8px 11px; border-radius: 999px; cursor: pointer; transition: .15s; }
+  .chip .cnt { font-family: var(--mono); font-size: 10.5px; opacity: .6; margin-left: 4px; }
   .chip.on { background: linear-gradient(90deg, rgba(139,63,212,.55), rgba(224,71,155,.55)); color: #fff; border-color: transparent; }
-  .mini-actions { display: flex; gap: 8px; margin-top: 11px; }
-  .mini-actions button { flex: 1; border: 1px solid var(--line); background: none; color: var(--muted); font-family: inherit;
-    font-size: 12.5px; font-weight: 600; padding: 9px; border-radius: 11px; cursor: pointer; }
 
   .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
   .name-inp { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,.22); border: 1px solid var(--line);
     border-radius: 12px; padding: 0 10px; }
   .name-inp span { font-family: var(--mono); font-size: 11px; color: var(--faint); }
   .name-inp input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--ink);
-    font-family: inherit; font-size: 14px; padding: 11px 0; }
+    font-family: inherit; font-size: 16px; padding: 10px 0; }
 
   .btn-primary { border: none; border-radius: 17px; cursor: pointer; padding: 17px; width: 100%;
-    font-family: inherit; font-size: 17px; font-weight: 700; color: #fff;
+    font-family: inherit; font-size: 17px; font-weight: 800; color: #fff; letter-spacing: .3px;
     background: linear-gradient(100deg, var(--purple), var(--magenta));
     box-shadow: 0 14px 34px -14px rgba(224,71,155,.75); transition: transform .12s, filter .12s; }
   .btn-primary:active { transform: scale(.975); filter: brightness(1.06); }
@@ -130,8 +143,10 @@
     font-family: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: rgba(255,255,255,.06); }
   .btn-ghost { border: none; background: none; cursor: pointer; font-family: inherit; color: var(--muted);
     font-size: 14px; font-weight: 600; padding: 12px; }
-  .start-wrap { position: sticky; bottom: 0; padding-top: 14px; margin-top: 2px;
-    background: linear-gradient(transparent, var(--bg-0) 45%); }
+  button:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .start-wrap { position: sticky; bottom: 0; padding-top: 16px; margin-top: 2px;
+    background: linear-gradient(transparent, var(--bg-0) 40%); }
+  .summary { text-align: center; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--muted); margin-bottom: 9px; }
 
   /* ---------- Reveal ---------- */
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 44px; }
@@ -154,11 +169,12 @@
     padding: 26px; display: flex; align-items: center; justify-content: center; text-align: center;
     box-shadow: 0 30px 70px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
     touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
-    animation: pop .28s cubic-bezier(.2,.85,.25,1); }
-  @keyframes pop { from { opacity: 0; transform: scale(.93); } to { opacity: 1; transform: scale(1); } }
-  .card:active { transform: scale(.99); }
-  .card .corner { position: absolute; top: 16px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; color: var(--faint); }
-  .card .corner.l { left: 18px; } .card .corner.r { right: 18px; }
+    animation: deal .38s cubic-bezier(.2,.85,.25,1); transition: transform .18s ease; }
+  @keyframes deal { from { opacity: 0; transform: translateY(26px) rotate(-3deg) scale(.94); } to { opacity: 1; transform: none; } }
+  .card.holding { transform: scale(.985); }
+  .card::after { content: ""; position: absolute; inset: 10px; border: 1px dashed rgba(255,255,255,.07); border-radius: 20px; pointer-events: none; }
+  .card .corner { position: absolute; top: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; color: var(--faint); }
+  .card .corner.l { left: 22px; } .card .corner.r { right: 22px; }
 
   .card .prompt, .card .secret { display: flex; flex-direction: column; align-items: center; gap: 13px; width: 100%; }
   .card .secret { display: none; filter: blur(22px); transition: filter .3s ease; }
@@ -168,13 +184,16 @@
 
   .card .emoji { font-size: 54px; line-height: 1; }
   .card .big { font-size: clamp(26px, 8vw, 35px); font-weight: 800; letter-spacing: 1px; }
-  .card .mid { font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .card .mid { font-size: 17px; font-weight: 700; line-height: 1.35; max-width: 290px; }
   .card .small { font-size: 14.5px; font-weight: 600; opacity: .82; }
   .card .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .5; }
-  .card .word { font-size: clamp(30px, 9.5vw, 42px); font-weight: 800; letter-spacing: .5px; line-height: 1.1; color: #efeafd; }
+  .card .word { font-size: clamp(28px, 9vw, 40px); font-weight: 800; letter-spacing: .3px; line-height: 1.12; color: #efeafd; text-wrap: balance; }
   .card .tag { font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px;
     background: rgba(255,255,255,.07); border: 1px solid var(--line); color: rgba(237,236,244,.82); }
-  .card .hold-cue { position: absolute; bottom: 20px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .15em; color: var(--faint); }
+  .card .quip { font-size: 13.5px; color: var(--muted); max-width: 280px; line-height: 1.4; }
+  .card .hold-cue { position: absolute; bottom: 22px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .15em; color: var(--faint);
+    animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(-3px); opacity: .6; } }
   .role-impostor { color: var(--violet); }
   .role-crew { color: var(--mint); }
   .ring { width: 42px; height: 42px; border-radius: 50%; border: 3px solid rgba(255,255,255,.13);
@@ -189,7 +208,7 @@
   .flow { align-items: center; text-align: center; gap: 14px; overflow-y: auto; scrollbar-width: none; }
   .flow::-webkit-scrollbar { display: none; }
   .flow .big-emoji { font-size: 50px; margin-top: auto; }
-  .flow h2 { margin: 4px 0 0; font-size: 27px; font-weight: 800; }
+  .flow h2 { margin: 4px 0 0; font-size: 27px; font-weight: 800; text-wrap: balance; }
   .flow .lead { color: rgba(237,236,244,.68); font-size: 14.5px; line-height: 1.45; margin: 0 4px; }
   .card-lite { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; width: 100%; }
 
@@ -199,10 +218,12 @@
   .turn-flow .arrow { color: var(--faint); align-self: center; font-size: 12px; }
   .starter { font-weight: 700; }
   .starter b { color: var(--violet); }
+  .tip { font-size: 13.5px; color: var(--muted); font-style: italic; max-width: 330px; line-height: 1.4; }
 
   .timer { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
   .timer .clock { font-family: var(--mono); font-size: 46px; font-weight: 700; letter-spacing: 1px; }
-  .timer .clock.up { color: #ff9a9a; }
+  .timer .clock.up { color: #ff9a9a; animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .45; } }
   .timer .tbtns { display: flex; gap: 10px; }
   .timer .tbtns button { border: 1px solid var(--line-2); background: rgba(255,255,255,.06); color: #fff;
     font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 13px; cursor: pointer; }
@@ -213,9 +234,15 @@
     font-family: inherit; font-size: 15.5px; font-weight: 700; padding: 17px 8px; border-radius: 15px; cursor: pointer;
     transition: transform .1s, background .12s; }
   .vote-grid button:active { transform: scale(.96); background: rgba(255,255,255,.11); }
+  .vote-grid button.none { grid-column: 1 / -1; border-style: dashed; color: var(--muted); font-size: 14px; padding: 14px 8px; }
 
   /* result */
-  .verdict { font-size: 20px; font-weight: 800; }
+  .stamp { display: inline-block; font-family: var(--mono); font-weight: 800; font-size: 28px; letter-spacing: .2em;
+    padding: 7px 18px 7px 22px; border: 3px solid currentColor; border-radius: 10px; margin-top: auto;
+    transform: rotate(-7deg); animation: stamp .5s cubic-bezier(.2,1.6,.4,1) both; }
+  .stamp.caught { color: var(--mint); } .stamp.escaped { color: var(--violet); }
+  @keyframes stamp { from { opacity: 0; transform: rotate(-7deg) scale(2.6); } to { opacity: 1; transform: rotate(-7deg) scale(1); } }
+  .verdict { font-size: 18px; font-weight: 800; line-height: 1.35; text-wrap: balance; }
   .verdict.win { color: var(--mint); } .verdict.lose { color: var(--violet); }
   .reveal-line { font-size: 14.5px; }
   .reveal-line b { color: var(--violet); }
@@ -223,6 +250,13 @@
   .guess-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
   .guess-grid button { border: 1px solid var(--line-2); background: rgba(255,255,255,.06); color: var(--ink);
     font-family: inherit; font-size: 14.5px; font-weight: 700; padding: 14px 8px; border-radius: 13px; cursor: pointer; }
+
+  .dare { width: 100%; border-radius: 18px; padding: 16px 18px; text-align: center;
+    background: linear-gradient(120deg, rgba(245,196,81,.13), rgba(224,71,155,.08)); border: 1px solid rgba(245,196,81,.35);
+    animation: fade .4s ease .15s both; }
+  .dare .who { font-weight: 800; color: var(--gold); font-size: 15px; }
+  .dare .what { font-size: 16px; font-weight: 700; margin-top: 6px; line-height: 1.4; text-wrap: balance; }
+  .dare button { margin-top: 10px; border: none; background: none; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: underline; }
 
   .board { width: 100%; display: flex; flex-direction: column; gap: 6px; }
   .board .row { display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 14px;
@@ -234,10 +268,12 @@
   .board .row.lead .pts { color: var(--gold); }
 
   .actions { display: flex; flex-direction: column; gap: 7px; width: 100%; margin-top: auto; padding-top: 6px; }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
   @media (prefers-reduced-motion: reduce) {
-    .screen.active, .card, .board, .flow { animation: none; }
-    .rnd:active, .btn-primary:active, .card:active, .vote-grid button:active { transform: none; }
+    body::after, .brand .mark, .brand h1, .card .hold-cue, .timer .clock.up { animation: none; }
+    .screen.active, .card, .board, .flow, .stamp, .dare { animation: none; }
+    .rnd:active, .btn-primary:active, .card.holding, .vote-grid button:active { transform: none; }
     .switch .thumb, .switch .track, .card .secret { transition: none; }
     .ring { animation: none; border-top-color: rgba(255,255,255,.4); }
   }
@@ -250,27 +286,29 @@
     <div class="brand">
       <div class="mark">🕵️</div>
       <h1>IMPOSTOR</h1>
-      <div class="eyebrow tagline">Gra imprezowa · jeden telefon</div>
+      <div class="eyebrow tagline" id="tagline">Gra imprezowa · jeden telefon</div>
     </div>
 
     <div class="controls">
-      <div class="panel stepper">
-        <div class="p-title">Liczba graczy</div>
-        <div class="row">
-          <button class="rnd" id="playersMinus" aria-label="Mniej graczy">−</button>
-          <div class="value" id="playersValue">4</div>
-          <button class="rnd" id="playersPlus" aria-label="Więcej graczy">+</button>
+      <div class="duo">
+        <div class="panel stepper">
+          <div class="p-title">Gracze</div>
+          <div class="row">
+            <button class="rnd" id="playersMinus" aria-label="Mniej graczy">−</button>
+            <div class="value" id="playersValue">7</div>
+            <button class="rnd" id="playersPlus" aria-label="Więcej graczy">+</button>
+          </div>
+        </div>
+        <div class="panel stepper">
+          <div class="p-title">Impostorzy</div>
+          <div class="row">
+            <button class="rnd" id="impMinus" aria-label="Mniej impostorów">−</button>
+            <div class="value" id="impValue">2</div>
+            <button class="rnd" id="impPlus" aria-label="Więcej impostorów">+</button>
+          </div>
         </div>
       </div>
-
-      <div class="panel stepper">
-        <div class="p-title">Liczba impostorów</div>
-        <div class="row">
-          <button class="rnd" id="impMinus" aria-label="Mniej impostorów">−</button>
-          <div class="value" id="impValue">1</div>
-          <button class="rnd" id="impPlus" aria-label="Więcej impostorów">+</button>
-        </div>
-      </div>
+      <div class="p-sub" id="impSub" style="text-align:center;margin-top:-4px"></div>
 
       <div class="panel">
         <div class="p-title">Tryb gry</div>
@@ -279,6 +317,31 @@
           <button data-mode="undercover">Undercover</button>
         </div>
         <div class="p-sub" id="modeSub"></div>
+      </div>
+
+      <div class="panel" id="catPanel">
+        <div class="head-row" id="catHead">
+          <div class="p-title">Kategorie haseł</div>
+          <div class="head-meta"><span id="catCount"></span><span class="caret" id="catCaret">▸</span></div>
+        </div>
+        <div class="packs" id="packs">
+          <button data-pack="fun">🍻 Imprezowe</button>
+          <button data-pack="classic">🧠 Klasyczne</button>
+          <button data-pack="all">🎲 Wszystko</button>
+        </div>
+        <div class="collapse" id="catCollapse">
+          <div class="chips" id="catChips"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <label class="switch-row">
+          <div>
+            <div class="p-title">Tryb imprezowy 🍻</div>
+            <div class="p-sub">Po każdej rundzie ktoś z przegranych losuje karę.</div>
+          </div>
+          <span class="switch"><input type="checkbox" id="partyToggle"><span class="track"></span><span class="thumb"></span></span>
+        </label>
       </div>
 
       <div class="panel" id="hintPanel">
@@ -307,23 +370,9 @@
         </div>
       </div>
 
-      <div class="panel" id="catPanel">
-        <div class="head-row" id="catHead">
-          <div class="p-title">Kategorie słów</div>
-          <div class="head-meta"><span id="catCount">12/12</span><span class="caret" id="catCaret">▸</span></div>
-        </div>
-        <div class="collapse" id="catCollapse">
-          <div class="chips" id="catChips"></div>
-          <div class="mini-actions">
-            <button id="catAll">Zaznacz wszystkie</button>
-            <button id="catNone">Odznacz wszystkie</button>
-          </div>
-        </div>
-      </div>
-
       <div class="panel">
         <div class="head-row" id="namesHead">
-          <div class="p-title">Nazwy graczy</div>
+          <div class="p-title">Imiona graczy</div>
           <div class="head-meta"><span>opcjonalne</span><span class="caret" id="namesCaret">▸</span></div>
         </div>
         <div class="collapse" id="namesCollapse">
@@ -332,20 +381,23 @@
       </div>
     </div>
 
-    <div class="start-wrap"><button class="btn-primary" id="startBtn">Rozpocznij grę</button></div>
+    <div class="start-wrap">
+      <div class="summary" id="summary"></div>
+      <button class="btn-primary" id="startBtn">Rozpocznij grę 🕵️</button>
+    </div>
   </section>
 
   <!-- REVEAL -->
   <section id="reveal" class="screen">
     <div class="topbar">
       <button class="icon-btn" id="closeBtn" aria-label="Zakończ">✕</button>
-      <div class="count" id="playerCount">01 / 04</div>
+      <div class="count" id="playerCount">01 / 07</div>
       <div class="spacer-44"></div>
     </div>
     <div class="progress" id="progress"></div>
     <div class="card-wrap">
       <button class="card" id="card">
-        <div class="corner l">DOSSIER</div>
+        <div class="corner l">ŚCIŚLE TAJNE</div>
         <div class="corner r" id="roundTag">R1</div>
         <div class="prompt" id="prompt"></div>
         <div class="secret" id="secret"></div>
@@ -366,6 +418,7 @@
       <div class="turn-flow" id="turnOrder"></div>
     </div>
     <div class="starter" id="starter"></div>
+    <div class="tip" id="tip"></div>
     <div class="timer" id="timerBox" style="display:none">
       <div class="clock" id="clock">00:00</div>
       <div class="tbtns">
@@ -374,7 +427,7 @@
       </div>
     </div>
     <div class="actions">
-      <button class="btn-primary" id="toVoteBtn">Przejdź do głosowania</button>
+      <button class="btn-primary" id="toVoteBtn">Głosowanie 🗳️</button>
     </div>
   </section>
 
@@ -385,19 +438,20 @@
       <div class="count">GŁOSOWANIE</div>
       <div class="spacer-44"></div>
     </div>
-    <div class="big-emoji" style="margin-top:20px">🗳️</div>
-    <h2>Kogo typujecie?</h2>
-    <p class="lead">Zagłosujcie na głos, a potem dotknijcie podejrzanego.</p>
+    <div class="big-emoji" style="margin-top:20px">🫵</div>
+    <h2>Kto to zrobił?</h2>
+    <p class="lead">Na trzy wszyscy wskazują palcem. Większość wygrywa — dotknijcie oskarżonego.</p>
     <div class="vote-grid" id="voteGrid" style="margin-top:8px"></div>
     <div style="margin-top:auto"></div>
   </section>
 
   <!-- RESULT -->
   <section id="result" class="screen flow">
-    <div class="big-emoji" id="resultEmoji">🎭</div>
-    <h2 id="resultTitle">Wynik rundy</h2>
+    <div id="stampSlot"></div>
+    <h2 id="resultTitle">Runda 1</h2>
     <div class="card-lite" id="resultBox"></div>
     <div id="guessSlot" style="width:100%"></div>
+    <div id="dareSlot" style="width:100%"></div>
     <div class="card-lite">
       <div class="eyebrow" style="margin-bottom:10px">Tabela wyników</div>
       <div class="board" id="board"></div>
@@ -408,28 +462,44 @@
     </div>
   </section>
 
+  <canvas id="fx" aria-hidden="true"></canvas>
 </div>
 
 <script>
 (function () {
   "use strict";
 
+  // fun:true = kategorie „imprezowe" (pakiet 🍻), reszta to pakiet 🧠 Klasyczne.
   const CATEGORIES = [
-    { id:"zwierzeta", name:"Zwierzęta", words:["Słoń","Pingwin","Krokodyl","Wiewiórka","Jeż","Delfin","Nietoperz","Żyrafa","Ośmiornica","Chomik","Sowa","Rekin","Motyl","Ślimak","Kangur","Panda","Wilk","Foka","Bóbr","Meduza","Papuga","Żaba"] },
-    { id:"jedzenie", name:"Jedzenie", words:["Pizza","Sushi","Naleśniki","Lody","Kebab","Pierogi","Czekolada","Arbuz","Awokado","Spaghetti","Hamburger","Zupa pomidorowa","Popcorn","Ser pleśniowy","Ketchup","Musztarda","Kawa","Herbata","Sok pomarańczowy","Bigos","Żurek","Gofry","Chipsy","Cukierek","Guma do żucia"] },
-    { id:"miejsca", name:"Miejsca", words:["Plaża","Góry","Biblioteka","Szpital","Lotnisko","Zoo","Kino","Supermarket","Siłownia","Basen","Cmentarz","Muzeum","Stacja benzynowa","Kościół","Więzienie","Zamek","Pustynia","Dżungla","Wieża Eiffla","Egipt","Antarktyda","Kosmos","Park rozrywki","Pociąg","Metro"] },
-    { id:"przedmioty", name:"Przedmioty", words:["Parasol","Okulary","Klucze","Portfel","Ładowarka","Poduszka","Szczoteczka do zębów","Nożyczki","Latarka","Zegarek","Plecak","Kubek","Świeca","Lustro","Wentylator","Odkurzacz","Pralka","Młotek","Śrubokręt","Taśma klejąca","Długopis","Gumka do włosów"] },
-    { id:"technologia", name:"Technologia", words:["Smartfon","Laptop","Słuchawki","Konsola","Dron","Robot","Sztuczna inteligencja","Bluetooth","Wi-Fi","Kod QR","USB","Ekran dotykowy","Kamera","Głośnik","Powerbank"] },
-    { id:"zawody", name:"Zawody", words:["Lekarz","Strażak","Policjant","Nauczyciel","Pilot","Kucharz","Fryzjer","Programista","Aktor","Piłkarz","Dentysta","Weterynarz","Astronauta","Detektyw","Ogrodnik","Listonosz","Kelner","Sędzia"] },
-    { id:"rozrywka", name:"Rozrywka", words:["Netflix","Harry Potter","Star Wars","Minecraft","Karaoke","Cyrk","Koncert","Teatr","Komiks","Puzzle","Szachy","Karty do gry","Fajerwerki","Balon","Prezent","Tort urodzinowy"] },
-    { id:"natura", name:"Natura", words:["Tęcza","Burza","Śnieg","Wulkan","Wodospad","Kaktus","Grzyb","Liść","Płatek śniegu","Błyskawica","Mgła","Tornado","Kometa","Zorza polarna","Jaskinia"] },
-    { id:"sport", name:"Sport", words:["Piłka nożna","Koszykówka","Tenis","Narciarstwo","Boks","Joga","Skoki narciarskie","Wspinaczka","Surfing","Bieganie","Siatkówka"] },
-    { id:"postaci", name:"Postaci", words:["Mikołaj","Wampir","Zombie","Superbohater","Pirat","Ninja","Klaun","Czarodziej","Kosmita","Duch","Rycerz","Syrenka"] },
-    { id:"transport", name:"Transport", words:["Samolot","Rower","Łódź podwodna","Rakieta","Traktor","Hulajnoga","Balon na ogrzane powietrze","Motocykl","Helikopter","Statek"] },
-    { id:"rozne", name:"Różne", words:["Miłość","Sen","Urodziny","Wesele","Wakacje","Poniedziałek","Egzamin","Korek uliczny","Kwarantanna","Selfie","Plotka","Randka"] }
-  ];
+    { id:"impreza", emoji:"🍻", name:"Impreza", fun:true, words:["Domówka","Kac gigant","Before","Afterparty","Bramkarz","Shot z cytryną","Beer pong","Kebab o 4 rano","Taksówka do domu","Wkurzony sąsiad","Playlista z 2016","Gra w butelkę","Selfie w lustrze w łazience","Ktoś płacze w kuchni","Last call","Zgubiony telefon","Taniec na stole","Jeszcze jeden i idziemy","Ostatni nocny autobus","Kolejka do toalety"] },
+    { id:"randki", emoji:"💘", name:"Randki", fun:true, words:["Tinder","Ghosting","Red flag","Situationship","Była dziewczyna","Były chłopak","Pierwsza randka","Randka w ciemno","Friendzone","Walentynki","Teściowa","Zaręczyny","Odczytane bez odpowiedzi","Swipe w prawo","Wspólne konto na Netflixie","Zazdrość","Love bombing","Musimy pogadać","Związek na odległość","Crush"] },
+    { id:"cringe", emoji:"😬", name:"Cringe", fun:true, words:["Wpadka na Zoomie","Wiadomość do złej osoby","„Ty też!” do kelnera","Machanie do nieznajomego","Potknięcie na prostej drodze","Zapomniane imię znajomego","Zdjęcie z gimnazjum","Pierwszy post na Facebooku","Głosówka na 5 minut","Nauczycielka spotkana w Biedronce","Mama komentuje na Facebooku","Pchanie drzwi z napisem „Ciągnij”","Chrapanie w pociągu","Lajk starego zdjęcia przy stalkowaniu","Śpiewanie na głos w słuchawkach","Pomylenie kogoś z kimś","Niewyciszony mikrofon","Żart, z którego nikt się nie śmieje"] },
+    { id:"studia", emoji:"🎓", name:"Studia", fun:true, words:["Sesja","Kolos","Poprawka","Warunek","Akademik","Stypendium","Wykład o 8 rano","Notatki od kolegi","Juwenalia","Promotor","Obrona","Kawa o 3 w nocy","Ściąga","Dziekanat","Erasmus","Praca napisana przez ChatGPT","Projekt grupowy","Jedna ogarnięta osoba w grupie","Wejściówka","Termin na wczoraj"] },
+    { id:"doroslosc", emoji:"💼", name:"Dorosłość", fun:true, words:["Podatki","PIT","Rachunek za prąd","ZUS","Rozmowa o pracę","LinkedIn","Kredyt na 30 lat","Kaucja za mieszkanie","Właściciel mieszkania","Umowa zlecenie","Pierwsza wypłata","Home office","Szybki call","Spotkanie, które mogło być mailem","Ból pleców","Lekarz rodzinny","Ubezpieczenie","Sprzątanie łazienki","Pranie w niedzielę","Budżet do dziesiątego"] },
+    { id:"polska", emoji:"🇵🇱", name:"Polskie klasyki", fun:true, words:["Janusz","Grażyna","Skarpetki do sandałów","Wąsy","Paragon z Biedronki","Kiełbasa z grilla","Wujek na weselu","Ciocia pyta o ślub","Pan z Żabki","Kolejka w urzędzie","Działka","Kremówka","Rosół w niedzielę","Meblościanka","Dywan na ścianie","Maluch","Kapcie dla gości","Reklamówka z reklamówkami","„Weź kurtkę, bo zimno”","Majówka"] },
+    { id:"memy", emoji:"💀", name:"Memy i internet", fun:true, words:["Skibidi","Rizz","Sigma","NPC","Brainrot","Rickroll","Influencer","Hejter","Podcast","Stream na Twitchu","TikTok o 3 w nocy","9 godzin przed ekranem","Doomscrolling","Grupa na Messengerze","Spoiler","Fake news","Hasztag","Bateria 2%","Unboxing","Komentarz pod zdjęciem mamy"] },
+    { id:"wesele", emoji:"💒", name:"Wesele", fun:true, words:["Oczepiny","Wujek z wódką","Pierwszy taniec","Poprawiny","Zespół weselny","Koperta","Tort weselny","„Gorzko, gorzko!”","Bramka dla młodej pary","Ciocia z ciastami","Welon","Bukiet","Świadek","Przemowa świadka","Kac na poprawinach","Weselny DJ","Rzucanie welonem","Taniec z krzesłem"] },
+    { id:"swieta", emoji:"🎄", name:"Święta", fun:true, words:["Choinka","Karp w wannie","Opłatek","Barszcz","Uszka","12 potraw","Kevin w telewizji","Prezent pod choinką","Sweter w renifery","Wigilia firmowa","Sylwester","Szampan o północy","Postanowienia noworoczne","Kolęda","Pierniki","Bałwan","Jemioła","Last Christmas","Sanki","Pytania od rodziny przy stole"] },
+    { id:"podroze", emoji:"✈️", name:"Podróże", fun:true, words:["Ryanair","Bagaż podręczny","All inclusive","Chorwacja","Zakopane","Krupówki","Parawan","Gofry nad morzem","Hostel","Airbnb","Paszport","Jet lag","Wycieczka szkolna","Kemping","Autostop","Lotnisko o 5 rano","Plaża nudystów","Pamiątka z Egiptu","Hiszpania","Mapa offline"] },
+    { id:"filmy", emoji:"🎬", name:"Filmy i seriale", fun:true, words:["Shrek","Titanic","Władca Pierścieni","Kevin sam w domu","Szybcy i wściekli","Gra o Tron","Stranger Things","Przyjaciele","Simpsonowie","Świat według Kiepskich","Ranczo","Squid Game","Breaking Bad","Kraina lodu","Toy Story","Barbie","Wiedźmin","Bridgerton","Love Island","M jak miłość"] },
+    { id:"muzyka", emoji:"🎵", name:"Muzyka", fun:true, words:["Taylor Swift","Sanah","Dawid Podsiadło","Quebonafide","Doda","Zenek Martyniuk","Eurowizja","Open'er","Disco polo","Karaoke","Teledysk","Spotify Wrapped","Playlista na imprezę","Perkusja","DJ","Koncert w deszczu","Gitara przy ognisku","Techno","Rap","Opera"] },
 
-  // Pary słów dla trybu Undercover: [większość, mniejszość] — podobne, ale różne.
+    { id:"zwierzeta", emoji:"🐾", name:"Zwierzęta", words:["Słoń","Pingwin","Krokodyl","Wiewiórka","Jeż","Delfin","Nietoperz","Żyrafa","Ośmiornica","Chomik","Sowa","Rekin","Motyl","Ślimak","Kangur","Panda","Wilk","Foka","Bóbr","Meduza","Papuga","Żaba","Leniwiec","Kapibara","Alpaka"] },
+    { id:"jedzenie", emoji:"🍕", name:"Jedzenie", words:["Pizza","Sushi","Naleśniki","Lody","Kebab","Pierogi","Czekolada","Arbuz","Awokado","Spaghetti","Hamburger","Zupa pomidorowa","Popcorn","Ser pleśniowy","Ketchup","Musztarda","Kawa","Herbata","Sok pomarańczowy","Bigos","Żurek","Gofry","Chipsy","Cukierek","Guma do żucia","Zapiekanka","Ramen"] },
+    { id:"miejsca", emoji:"📍", name:"Miejsca", words:["Plaża","Góry","Biblioteka","Szpital","Lotnisko","Zoo","Kino","Supermarket","Siłownia","Basen","Cmentarz","Muzeum","Stacja benzynowa","Kościół","Więzienie","Zamek","Pustynia","Dżungla","Wieża Eiffla","Egipt","Antarktyda","Kosmos","Park rozrywki","Pociąg","Metro"] },
+    { id:"przedmioty", emoji:"🔑", name:"Przedmioty", words:["Parasol","Okulary","Klucze","Portfel","Ładowarka","Poduszka","Szczoteczka do zębów","Nożyczki","Latarka","Zegarek","Plecak","Kubek","Świeca","Lustro","Wentylator","Odkurzacz","Pralka","Młotek","Śrubokręt","Taśma klejąca","Długopis","Gumka do włosów"] },
+    { id:"technologia", emoji:"💻", name:"Technologia", words:["Smartfon","Laptop","Słuchawki","Konsola","Dron","Robot","Sztuczna inteligencja","Bluetooth","Wi-Fi","Kod QR","USB","Ekran dotykowy","Kamera","Głośnik","Powerbank"] },
+    { id:"zawody", emoji:"👷", name:"Zawody", words:["Lekarz","Strażak","Policjant","Nauczyciel","Pilot","Kucharz","Fryzjer","Programista","Aktor","Piłkarz","Dentysta","Weterynarz","Astronauta","Detektyw","Ogrodnik","Listonosz","Kelner","Sędzia"] },
+    { id:"rozrywka", emoji:"🎮", name:"Rozrywka", words:["Netflix","Harry Potter","Star Wars","Minecraft","Cyrk","Koncert","Teatr","Komiks","Puzzle","Szachy","Karty do gry","Fajerwerki","Balon","Prezent","Tort urodzinowy","Escape room"] },
+    { id:"natura", emoji:"🌿", name:"Natura", words:["Tęcza","Burza","Śnieg","Wulkan","Wodospad","Kaktus","Grzyb","Liść","Płatek śniegu","Błyskawica","Mgła","Tornado","Kometa","Zorza polarna","Jaskinia"] },
+    { id:"sport", emoji:"⚽", name:"Sport", words:["Piłka nożna","Koszykówka","Tenis","Narciarstwo","Boks","Joga","Skoki narciarskie","Wspinaczka","Surfing","Bieganie","Siatkówka","Padel","Siłownia o 6 rano"] },
+    { id:"postaci", emoji:"🧛", name:"Postaci", words:["Mikołaj","Wampir","Zombie","Superbohater","Pirat","Ninja","Klaun","Czarodziej","Kosmita","Duch","Rycerz","Syrenka"] },
+    { id:"transport", emoji:"🚗", name:"Transport", words:["Samolot","Rower","Łódź podwodna","Rakieta","Traktor","Hulajnoga","Balon na ogrzane powietrze","Motocykl","Helikopter","Statek"] },
+    { id:"rozne", emoji:"🎲", name:"Różne", words:["Miłość","Sen","Urodziny","Wesele","Wakacje","Poniedziałek","Egzamin","Korek uliczny","Kwarantanna","Selfie","Plotka","Randka"] }
+  ];
+  const LEGACY_IDS = ["zwierzeta","jedzenie","miejsca","przedmioty","technologia","zawody","rozrywka","natura","sport","postaci","transport","rozne"];
+
+  // Pary dla trybu Undercover: podobne, ale różne słowa.
   const PAIRS = [
     ["Kawa","Herbata"],["Pies","Kot"],["Lato","Zima"],["Piwo","Wino"],["Morze","Jezioro"],["Rower","Motocykl"],
     ["Lew","Tygrys"],["Jabłko","Gruszka"],["Skrzypce","Wiolonczela"],["Ołówek","Długopis"],["Truskawka","Malina"],
@@ -438,55 +508,133 @@
     ["Naleśnik","Gofr"],["Sok","Lemoniada"],["Telefon","Tablet"],["Kubek","Filiżanka"],["Kanapa","Fotel"],
     ["Motyl","Ćma"],["Żaba","Ropucha"],["Sowa","Orzeł"],["Delfin","Rekin"],["Wiśnia","Czereśnia"],["Czekolada","Karmel"],
     ["Pizza","Zapiekanka"],["Lody","Sorbet"],["Góra","Wzgórze"],["Las","Park"],["Księżyc","Słońce"],["Gwiazda","Planeta"],
-    ["Chleb","Bułka"],["Ser","Twaróg"],["Marchew","Pietruszka"],["Deska surfingowa","Narty"],["Skarpetki","Rękawiczki"]
+    ["Chleb","Bułka"],["Ser","Twaróg"],["Marchew","Pietruszka"],["Deska surfingowa","Narty"],["Skarpetki","Rękawiczki"],
+    ["Biedronka","Lidl"],["Żabka","Stacja benzynowa"],["Kebab","Burger"],["Wódka","Piwo"],["Disco polo","Techno"],
+    ["Sesja","Matura"],["Juwenalia","Sylwester"],["Netflix","YouTube"],["Messenger","WhatsApp"],["TikTok","Instagram"],
+    ["Ryanair","Wizz Air"],["Zakopane","Sopot"],["Teściowa","Babcia"],["Szef","Promotor"],["Kawa","Energetyk"],
+    ["Domówka","Klub"],["Ghosting","Friendzone"],["Randka","Rozmowa o pracę"],["Wesele","Komunia"],["Kac","Poniedziałek"],
+    ["Kremówka","Pączek"],["Shrek","Kevin sam w domu"],["Karp","Śledź"],["Uber","Taksówka"],["Tinder","Instagram"],
+    ["Wujek na weselu","Ciocia na imieninach"],["Akademik","Hostel"],["Siłownia","Basen"],["Spotify","Radio"],
+    ["Bramkarz","Ochroniarz"],["Kac","Grypa"],["Choinka","Palma"]
+  ];
+
+  const TAGLINES = [
+    "Ktoś tu kłamie. Może Ty.", "Jeden telefon. Zero zaufania.", "Przyjaźnie kończą się tutaj.",
+    "Kłam jak w CV.", "Gra dla kłamców i detektywów.", "Nie ufaj nikomu. Zwłaszcza sobie."
+  ];
+  const IMP_QUIPS = [
+    "Nie znasz hasła. Blefuj jak na ustnym z historii.",
+    "Zero hasła, sto procent pewności siebie.",
+    "Udawaj, że wiesz — jak na rozmowie o pracę.",
+    "Kiwaj głową i słuchaj innych. Na wykładach też działa.",
+    "Kłam jak w CV.",
+    "Wtop się w tłum jak na weselu obcych ludzi.",
+    "Nie panikuj. Panika to też podpowiedź."
+  ];
+  const CREW_QUIPS = [
+    "Nie bądź zbyt oczywisty. Impostor słucha.",
+    "Patrz, kto się poci.",
+    "Jesteś czysty. Na razie.",
+    "Podpowiedź ma być sprytna, nie Wikipedia.",
+    "Za słaba podpowiedź = jesteś podejrzany."
+  ];
+  const UC_QUIPS = [
+    "Ktoś ma inne słowo… może Ty?",
+    "Jeśli inni gadają o czymś dziwnym — to może Ty jesteś dziwny.",
+    "Słuchaj uważnie. Bardzo uważnie."
+  ];
+  const TIPS = [
+    "Kto się śmieje bez powodu — podejrzany.",
+    "Kto mówi „no wiesz, to takie… no to” — mega podejrzany.",
+    "Najcichsza osoba przy stole też jest podejrzana.",
+    "Zakaz mówienia hasła wprost. Tak, Ty.",
+    "Patrzcie w oczy. Impostor zawsze patrzy w telefon.",
+    "Za konkretna podpowiedź pomaga impostorowi. Za ogólna — pogrąża Ciebie.",
+    "Kto pierwszy oskarża, ten często coś ukrywa."
+  ];
+  const DARES = [
+    "Łyk swojego napoju (albo 10 przysiadów).",
+    "Opowiedz swoją najbardziej cringe'ową randkę.",
+    "Pokaż ostatnie zdjęcie w galerii — bez przewijania!",
+    "Następną rundę mówisz z góralskim akcentem.",
+    "Wznieś toast na cześć zwycięzców — minimum 20 sekund.",
+    "Przeczytaj na głos ostatnią wysłaną wiadomość (wolno ocenzurować).",
+    "Zrób imitację kogoś z tego pokoju. Reszta zgaduje kogo.",
+    "Zatańcz 10 sekund do piosenki, którą wybiorą zwycięzcy.",
+    "Powiedz komplement każdej osobie przy stole.",
+    "Zaśpiewaj refren dowolnej piosenki disco polo.",
+    "Do końca następnej rundy nie wolno Ci mówić „tak” ani „nie”.",
+    "Opowiedz najgłupszą rzecz, jaką zrobiłeś po imprezie.",
+    "Zrób minę jak na zdjęciu do dowodu. Wszyscy oceniają.",
+    "Zapowiedz jutrzejszą pogodę jak prezenter w TV.",
+    "Zamień się miejscem z osobą po prawej.",
+    "Wyślij „tęsknię” do byłej/byłego… żartujemy. Łyk!",
+    "Przez następną rundę mów o sobie w trzeciej osobie."
   ];
 
   const MIN_PLAYERS = 3, MAX_PLAYERS = 15, ARM_MS = 280;
-  const LS_KEY = "impostor.settings.v2";
+  const LS_KEY = "impostor.settings.v2", RECENT_KEY = "impostor.recent.v1";
 
   const settings = {
-    players: 4, impostors: 1, hint: false, timerMin: 0, mode: "classic", clueRounds: 2,
+    players: 7, impostors: 2, hint: false, timerMin: 0, mode: "classic", clueRounds: 2, party: true,
     cats: new Set(CATEGORIES.map(c => c.id)),
     names: Array(MAX_PLAYERS).fill("")
   };
-  const state = { current: 0, impostorSet: new Set(), word: "", altWord: "", category: "", turnOrder: [], roundNo: 0 };
-  let scores = [];
+  const state = { current: 0, impostorSet: new Set(), word: "", altWord: "", catId: "", turnOrder: [], roundNo: 0, lastDare: -1 };
+  let scores = [], recent = [];
 
   const $ = (id) => document.getElementById(id);
   const screens = { setup: $("setup"), reveal: $("reveal"), discussion: $("discussion"), vote: $("vote"), result: $("result") };
-  let wakeLock = null, playing = false, timerId = null, timerRemaining = 0, timerRunning = false, armTimer = null;
+  let wakeLock = null, playing = false, timerId = null, timerRemaining = 0, timerRunning = false, armTimer = null, fxRaf = 0;
 
   // ---------- persistence ----------
   function save() {
     try { localStorage.setItem(LS_KEY, JSON.stringify({
       players: settings.players, impostors: settings.impostors, hint: settings.hint, timerMin: settings.timerMin,
-      mode: settings.mode, clueRounds: settings.clueRounds, cats: Array.from(settings.cats), names: settings.names
+      mode: settings.mode, clueRounds: settings.clueRounds, party: settings.party, names: settings.names,
+      catsOff: CATEGORIES.filter(c => !settings.cats.has(c.id)).map(c => c.id)
     })); } catch (e) {}
   }
   function load() {
     try {
-      const s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (!s) return;
-      settings.players = clamp(s.players ?? 4, MIN_PLAYERS, MAX_PLAYERS);
-      settings.hint = !!s.hint;
-      settings.mode = s.mode === "undercover" ? "undercover" : "classic";
-      settings.timerMin = [0,1,2,3,5].includes(s.timerMin) ? s.timerMin : 0;
-      settings.clueRounds = [1,2,3].includes(s.clueRounds) ? s.clueRounds : 2;
-      if (Array.isArray(s.cats) && s.cats.length) { const v = s.cats.filter(id => CATEGORIES.some(c => c.id === id)); if (v.length) settings.cats = new Set(v); }
-      if (Array.isArray(s.names)) for (let i = 0; i < MAX_PLAYERS; i++) settings.names[i] = (s.names[i] || "").slice(0, 14);
-      settings.impostors = clamp(s.impostors ?? 1, 1, maxImpostors());
+      const s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+      if (s) {
+        settings.players = clamp(s.players ?? 7, MIN_PLAYERS, MAX_PLAYERS);
+        settings.hint = !!s.hint;
+        settings.mode = s.mode === "undercover" ? "undercover" : "classic";
+        settings.timerMin = [0,1,2,3,5].includes(s.timerMin) ? s.timerMin : 0;
+        settings.clueRounds = [1,2,3].includes(s.clueRounds) ? s.clueRounds : 2;
+        if (typeof s.party === "boolean") settings.party = s.party;
+        if (Array.isArray(s.catsOff)) {
+          settings.cats = new Set(CATEGORIES.filter(c => !s.catsOff.includes(c.id)).map(c => c.id));
+        } else if (Array.isArray(s.cats)) {
+          // starszy zapis: zachowaj wybór spośród starych kategorii, a nowe włącz
+          settings.cats = new Set(CATEGORIES.filter(c => s.cats.includes(c.id) || !LEGACY_IDS.includes(c.id)).map(c => c.id));
+        }
+        if (Array.isArray(s.names)) for (let i = 0; i < MAX_PLAYERS; i++) settings.names[i] = (s.names[i] || "").slice(0, 14);
+        settings.impostors = clamp(s.impostors ?? recImp(settings.players), 1, maxImpostors());
+      }
+      const r = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      if (Array.isArray(r)) recent = r;
     } catch (e) {}
   }
 
   // ---------- helpers ----------
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
   function maxImpostors() { return Math.max(1, settings.players - 1); }
+  const recImp = (p) => p <= 5 ? 1 : p <= 9 ? 2 : 3;
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
   function show(name) { Object.values(screens).forEach(s => s.classList.remove("active")); screens[name].classList.add("active"); screens[name].scrollTop = 0; }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   const rand = (a) => a[Math.floor(Math.random() * a.length)];
+  const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
   const nameOf = (i) => (settings.names[i] && settings.names[i].trim()) || `Gracz ${i + 1}`;
+  const nm = (i) => esc(nameOf(i));
   const isImpostor = (i) => state.impostorSet.has(i);
   const pad2 = (n) => String(n).padStart(2, "0");
+  const catById = (id) => CATEGORIES.find(c => c.id === id);
+  const catLabel = (c) => c ? `${c.emoji} ${c.name}` : "";
+  const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   async function requestWake() { try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {} }
   function releaseWake() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
@@ -494,8 +642,24 @@
 
   function enabledEntries() {
     const out = [];
-    CATEGORIES.forEach(c => { if (settings.cats.has(c.id)) c.words.forEach(w => out.push({ word: w, category: c.name })); });
+    CATEGORIES.forEach(c => { if (settings.cats.has(c.id)) c.words.forEach(w => out.push({ word: w, catId: c.id })); });
     return out;
+  }
+
+  // Losuje element, którego nie było ostatnio; gdy pula się wyczerpie, zaczyna ją od nowa.
+  function pickFresh(items, keyOf) {
+    const used = new Set(recent);
+    let fresh = items.filter(it => !used.has(keyOf(it)));
+    if (!fresh.length) {
+      const keys = new Set(items.map(keyOf));
+      recent = recent.filter(k => !keys.has(k));
+      fresh = items;
+    }
+    const it = rand(fresh);
+    recent.push(keyOf(it));
+    if (recent.length > 600) recent = recent.slice(-600);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch (e) {}
+    return it;
   }
 
   // ---------- setup ----------
@@ -506,19 +670,31 @@
     $("playersPlus").disabled = settings.players >= MAX_PLAYERS;
     $("impMinus").disabled = settings.impostors <= 1;
     $("impPlus").disabled = settings.impostors >= maxImpostors();
+    const rec = recImp(settings.players);
+    $("impSub").textContent = settings.impostors === rec
+      ? `Idealnie dla ${settings.players} osób 👌`
+      : `Polecane dla ${settings.players} osób: ${rec} impostor${rec === 1 ? "" : "ów"}`;
     $("hintToggle").checked = settings.hint;
+    $("partyToggle").checked = settings.party;
     setSeg("modeSeg", "mode", settings.mode);
     setSeg("clueSeg", "c", String(settings.clueRounds));
     setSeg("timerSeg", "min", String(settings.timerMin));
     const uc = settings.mode === "undercover";
     $("modeSub").textContent = uc
-      ? "Impostor dostaje PODOBNE słowo (nie wie, że jest impostorem). Wykryjcie, kto ma inne."
+      ? "Impostor dostaje PODOBNE słowo i nawet nie wie, że jest impostorem. Wykryjcie, kto ma inne."
       : "Impostor nie zna hasła i musi udawać. Klasyczny wariant.";
     $("hintPanel").classList.toggle("hidden", uc);
     $("catPanel").classList.toggle("hidden", uc);
-    $("catCount").textContent = settings.cats.size + "/" + CATEGORIES.length;
+    const words = enabledEntries().length;
+    $("catCount").textContent = `${settings.cats.size}/${CATEGORIES.length} · ${words} haseł`;
     Array.from($("catChips").children).forEach(ch => ch.classList.toggle("on", settings.cats.has(ch.dataset.id)));
+    const funIds = CATEGORIES.filter(c => c.fun).map(c => c.id), clsIds = CATEGORIES.filter(c => !c.fun).map(c => c.id);
+    const same = (ids) => ids.length === settings.cats.size && ids.every(id => settings.cats.has(id));
+    Array.from($("packs").children).forEach(b => b.classList.toggle("on",
+      (b.dataset.pack === "fun" && same(funIds)) || (b.dataset.pack === "classic" && same(clsIds)) || (b.dataset.pack === "all" && same(CATEGORIES.map(c => c.id)))));
     $("startBtn").disabled = !uc && settings.cats.size === 0;
+    $("summary").textContent = `👥 ${settings.players} · 🕵️ ${settings.impostors} · ${uc ? "Undercover" : "Klasyczny"}` +
+      (uc ? "" : ` · ${settings.cats.size} kat.`) + (settings.party ? " · 🍻 kary" : "");
     renderNames();
   }
   function setSeg(segId, key, val) { Array.from($(segId).children).forEach(b => b.classList.toggle("on", b.dataset[key] === val)); }
@@ -527,7 +703,8 @@
     const box = $("catChips"); box.innerHTML = "";
     CATEGORIES.forEach(c => {
       const b = document.createElement("button");
-      b.className = "chip"; b.dataset.id = c.id; b.textContent = c.name;
+      b.className = "chip"; b.dataset.id = c.id;
+      b.innerHTML = `${c.emoji} ${esc(c.name)}<span class="cnt">${c.words.length}</span>`;
       b.addEventListener("click", () => { settings.cats.has(c.id) ? settings.cats.delete(c.id) : settings.cats.add(c.id); renderSetup(); save(); });
       box.appendChild(b);
     });
@@ -546,18 +723,27 @@
       }
     }
   }
+  function setPlayers(n) {
+    const wasRec = settings.impostors === recImp(settings.players);
+    settings.players = clamp(n, MIN_PLAYERS, MAX_PLAYERS);
+    if (wasRec) settings.impostors = recImp(settings.players);
+    settings.impostors = clamp(settings.impostors, 1, maxImpostors());
+    renderSetup(); save();
+  }
 
   // ---------- round ----------
   function startSession() { scores = Array(settings.players).fill(0); state.roundNo = 0; startRound(); }
   function startRound() {
     state.roundNo++;
     if (settings.mode === "undercover") {
-      const pair = rand(PAIRS); const flip = Math.random() < 0.5;
+      const pair = pickFresh(PAIRS, p => "p:" + p[0] + "|" + p[1]);
+      const flip = Math.random() < 0.5;
       state.word = flip ? pair[1] : pair[0];       // słowo większości
       state.altWord = flip ? pair[0] : pair[1];    // słowo impostorów
-      state.category = "Undercover";
+      state.catId = "";
     } else {
-      const e = rand(enabledEntries()); state.word = e.word; state.altWord = ""; state.category = e.category;
+      const e = pickFresh(enabledEntries(), x => "w:" + x.word);
+      state.word = e.word; state.altWord = ""; state.catId = e.catId;
     }
     const idx = shuffle(Array.from({ length: settings.players }, (_, i) => i));
     state.impostorSet = new Set(idx.slice(0, settings.impostors));
@@ -575,26 +761,30 @@
     const num = state.current + 1;
     $("playerCount").textContent = pad2(num) + " / " + pad2(settings.players);
     updateProgress(); endHold();
-    $("prompt").innerHTML = `<div class="emoji">👁️</div><div class="big">${nameOf(state.current)}</div>
+    // replay the "deal" animation for each new player
+    const card = $("card"); card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+    $("prompt").innerHTML = `<div class="emoji">👁️</div><div class="big">${nm(state.current)}</div>
       <div class="small">Przytrzymaj kartę,<br>aby zobaczyć swoją rolę</div>`;
 
     let secret;
     const imp = isImpostor(state.current);
+    const cat = catById(state.catId);
     if (settings.mode === "undercover") {
       const w = imp ? state.altWord : state.word;
-      secret = `<div class="ring"></div><div class="lbl">Twoje słowo</div><div class="word">${w}</div>
-        <div class="tag">Ktoś ma inne słowo…</div>`;
+      secret = `<div class="ring"></div><div class="lbl">Twoje słowo</div><div class="word">${esc(w)}</div>
+        <div class="quip">${rand(UC_QUIPS)}</div>`;
     } else if (imp) {
       secret = `<div class="ring"></div><div class="emoji">🕵️</div><div class="big role-impostor">IMPOSTOR</div>` +
-        (settings.hint ? `<div class="tag">Kategoria: ${state.category}</div>` : ``) +
-        `<div class="mid">Nie znasz hasła.<br>Udawaj, że wiesz!</div>`;
+        (settings.hint ? `<div class="tag">Kategoria: ${catLabel(cat)}</div>` : ``) +
+        `<div class="mid">${rand(IMP_QUIPS)}</div>`;
     } else {
       secret = `<div class="ring"></div><div class="small role-crew">✅ Jesteś w drużynie</div>
-        <div class="lbl">Twoje hasło</div><div class="word">${state.word}</div><div class="tag">${state.category}</div>`;
+        <div class="lbl">Twoje hasło</div><div class="word">${esc(state.word)}</div><div class="tag">${catLabel(cat)}</div>
+        <div class="quip">${rand(CREW_QUIPS)}</div>`;
     }
     $("secret").innerHTML = secret;
     const last = state.current + 1 >= settings.players;
-    $("advanceBtn").textContent = last ? "Zakończ — do dyskusji" : `Przekaż: ${nameOf(state.current + 1)} →`;
+    $("advanceBtn").textContent = last ? "Wszyscy widzieli — dyskusja →" : `Przekaż: ${nameOf(state.current + 1)} →`;
   }
 
   function beginHold(e) { e.preventDefault(); const c = $("card"); c.classList.add("holding"); $("holdCue").style.opacity = 0; clearTimeout(armTimer); armTimer = setTimeout(() => { c.classList.add("armed"); buzz(10); }, ARM_MS); }
@@ -612,14 +802,15 @@
     const target = settings.mode === "undercover"
       ? (many ? "kto ma inne słowa" : "kto ma inne słowo")
       : (many ? "impostorów" : "impostora");
-    const cw = settings.clueRounds === 1 ? "jedno słowo" : settings.clueRounds + " słowa";
-    $("discLead").innerHTML = `Każdy podaje ${cw} kojarzące się z hasłem.<br>Wytropcie ${target} i zagłosujcie.`;
+    const cw = settings.clueRounds === 1 ? "jedno słowo" : settings.clueRounds + " słowa (po kolei, w kilku rundach)";
+    $("discLead").innerHTML = `Każdy podaje ${cw} kojarzące się z hasłem.<br>Wytropcie ${target}.`;
     const flow = $("turnOrder"); flow.innerHTML = "";
     state.turnOrder.forEach((p, k) => {
       if (k) { const a = document.createElement("span"); a.className = "arrow"; a.textContent = "→"; flow.appendChild(a); }
       const t = document.createElement("span"); t.className = "t" + (k === 0 ? " first" : ""); t.textContent = nameOf(p); flow.appendChild(t);
     });
-    $("starter").innerHTML = `Zaczyna <b>${nameOf(state.turnOrder[0])}</b>`;
+    $("starter").innerHTML = `Zaczyna <b>${nm(state.turnOrder[0])}</b>`;
+    $("tip").textContent = "💡 " + rand(TIPS);
     setupTimer();
   }
 
@@ -645,34 +836,47 @@
       const b = document.createElement("button"); b.textContent = nameOf(i);
       b.addEventListener("click", () => resolveRound(i)); grid.appendChild(b);
     }
+    const none = document.createElement("button"); none.className = "none";
+    none.textContent = "🤷 Remis / nikogo nie wskazaliśmy";
+    none.addEventListener("click", () => resolveRound(-1)); grid.appendChild(none);
     show("vote");
   }
 
   // ---------- result & scoring ----------
-  function impostorList() {
-    return Array.from(state.impostorSet).sort((a,b)=>a-b).map(nameOf).join(", ");
-  }
+  function impostorList() { return Array.from(state.impostorSet).sort((a,b)=>a-b).map(nm).join(", "); }
+  function crewIdx() { return Array.from({ length: settings.players }, (_, i) => i).filter(i => !isImpostor(i)); }
+
   function resolveRound(accused) {
-    const caught = isImpostor(accused);
+    const caught = accused >= 0 && isImpostor(accused);
     const many = settings.impostors > 1;
     const uc = settings.mode === "undercover";
-    const impRole = uc ? (many ? "Ukryci" : "Ukryty") : (many ? "Impostorami byli" : "Impostorem był");
+    const impRole = uc ? (many ? "Inne słowo mieli" : "Inne słowo miał(a)") : (many ? "Impostorami byli" : "Impostorem był(a)");
+    const who = accused >= 0 ? nm(accused) : "";
 
-    let verdict, cls, emoji;
+    let verdict, cls;
     if (caught) {
-      for (let i = 0; i < settings.players; i++) if (!isImpostor(i)) scores[i] += 1;
-      verdict = `Drużyna złapała ${nameOf(accused)}!`; cls = "win"; emoji = "🎉";
+      crewIdx().forEach(i => scores[i] += 1);
+      verdict = rand([`Mamy cię, ${who}! Kariera szpiegowska zakończona.`, `${who} zdemaskowany. Aktorstwo: 2/10.`,
+        `${who} — dziękujemy za występ, oddzwonimy.`, `Złapany! ${who} blefował gorzej niż na sesji.`]);
+      cls = "win";
+    } else if (accused >= 0) {
+      state.impostorSet.forEach(i => scores[i] += 2);
+      verdict = rand([`Pudło! ${who} jest niewinny jak baranek.`, `Brawo, wywaliliście ${who}. Impostor dziękuje za współpracę.`,
+        `${who} nic nie zrobił. Należą się przeprosiny (i może łyk).`, `Śledztwo na poziomie Kiepskich. ${who} był czysty.`]);
+      cls = "lose";
     } else {
       state.impostorSet.forEach(i => scores[i] += 2);
-      verdict = `Pudło! ${nameOf(accused)} był niewinny.`; cls = "lose"; emoji = "🕵️";
+      verdict = "Nikt nie wskazany. Impostor odchodzi w stronę zachodzącego słońca. 🌅";
+      cls = "lose";
     }
-    $("resultEmoji").textContent = emoji;
+    $("stampSlot").innerHTML = `<div class="stamp ${caught ? "caught" : "escaped"}">${caught ? "ZŁAPANY" : "UCIEKŁ"}</div>`;
     $("resultTitle").textContent = "Runda " + state.roundNo;
 
+    const cat = catById(state.catId);
     const wordLine = uc
-      ? `Słowo drużyny: <span class="w">${state.word}</span> · słowo ukrytych: <b>${state.altWord}</b>`
-      : `Hasło: <span class="w">${state.word}</span> <span style="opacity:.6">(${state.category})</span>`;
-    $("resultBox").innerHTML = `<div class="verdict ${cls}">${emoji} ${verdict}</div>
+      ? `Słowo drużyny: <span class="w">${esc(state.word)}</span> · inne słowo: <b>${esc(state.altWord)}</b>`
+      : `Hasło: <span class="w">${esc(state.word)}</span> <span style="opacity:.6">(${catLabel(cat)})</span>`;
+    $("resultBox").innerHTML = `<div class="verdict ${cls}">${verdict}</div>
       <div class="reveal-line" style="margin-top:10px">${impRole}: <b>${impostorList()}</b></div>
       <div class="reveal-line" style="margin-top:6px">${wordLine}</div>`;
 
@@ -682,11 +886,25 @@
       const b = document.createElement("button"); b.className = "btn-soft"; b.textContent = "🎯 Impostor zgaduje hasło (ukradnij wygraną)";
       b.addEventListener("click", startGuess); slot.appendChild(b);
     }
+    renderDare(caught ? Array.from(state.impostorSet) : crewIdx());
     renderBoard(); show("result"); buzz(caught ? 20 : [60,40,60]);
+    confetti(caught ? ["#7fe9c0","#b9a7ff","#f5c451"] : ["#b9a7ff","#e0479b","#8b3fd4"]);
+  }
+
+  function renderDare(losers) {
+    const slot = $("dareSlot");
+    if (!settings.party || !losers.length) { slot.innerHTML = ""; return; }
+    let k; do { k = Math.floor(Math.random() * DARES.length); } while (k === state.lastDare && DARES.length > 1);
+    state.lastDare = k;
+    const loser = rand(losers);
+    slot.innerHTML = `<div class="dare"><div class="eyebrow">Kara dla przegranych 🍻</div>
+      <div class="who" style="margin-top:8px">${nm(loser)}</div><div class="what">${DARES[k]}</div>
+      <button id="reDare">Losuj inną karę</button></div>`;
+    $("reDare").addEventListener("click", () => renderDare(losers));
   }
 
   function startGuess() {
-    const cat = CATEGORIES.find(c => c.name === state.category);
+    const cat = catById(state.catId);
     let decoys = cat ? cat.words.filter(w => w !== state.word) : [];
     if (decoys.length < 5) enabledEntries().forEach(e => { if (e.word !== state.word && !decoys.includes(e.word)) decoys.push(e.word); });
     const opts = shuffle([state.word, ...shuffle(decoys).slice(0, 5)]);
@@ -699,43 +917,70 @@
     const correct = w === state.word;
     buzz(correct ? [120,60,120] : 40);
     if (correct) {
-      for (let i = 0; i < settings.players; i++) if (!isImpostor(i)) scores[i] = Math.max(0, scores[i] - 1);
+      crewIdx().forEach(i => scores[i] = Math.max(0, scores[i] - 1));
       state.impostorSet.forEach(i => scores[i] += 3);
+      $("stampSlot").innerHTML = `<div class="stamp escaped">UKRADŁ!</div>`;
+      renderDare(crewIdx());
+      confetti(["#b9a7ff","#e0479b","#f5c451"]);
     }
     $("guessSlot").innerHTML = `<div class="card-lite"><div class="verdict ${correct ? "lose" : "win"}">
-      ${correct ? `🎯 Impostor odgadł „${w}" — kradnie zwycięstwo! (+3)` : `❌ „${w}" — pudło. Drużyna utrzymuje punkty.`}</div></div>`;
+      ${correct ? `🎯 „${esc(w)}” — trafione! Impostor kradnie zwycięstwo (+3).` : `❌ „${esc(w)}” — pudło. Drużyna trzyma punkty.`}</div></div>`;
     renderBoard();
   }
 
   function renderBoard() {
     const order = Array.from({ length: settings.players }, (_, i) => i).sort((a,b) => scores[b] - scores[a]);
     const top = scores[order[0]];
+    const soloTop = scores.filter(v => v === top).length === 1;
     const board = $("board"); board.innerHTML = "";
     const medals = ["🥇","🥈","🥉"];
     order.forEach((i, rank) => {
       const row = document.createElement("div");
       row.className = "row" + (scores[i] === top && top > 0 ? " lead" : "");
       row.innerHTML = `<div class="rank">${medals[rank] || (rank + 1)}</div>
-        <div class="nm">${nameOf(i)}</div><div class="pts">${scores[i]}</div>`;
+        <div class="nm">${nm(i)}${scores[i] === top && top > 0 && soloTop ? " 👑" : ""}</div><div class="pts">${scores[i]}</div>`;
       board.appendChild(row);
     });
+  }
+
+  // ---------- confetti ----------
+  function confetti(cols) {
+    if (reduced()) return;
+    const cv = $("fx"), ctx = cv.getContext("2d");
+    const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const ps = Array.from({ length: 110 }, () => ({ x: W / 2, y: H * 0.2, vx: (Math.random() - .5) * 13, vy: -Math.random() * 11 - 3,
+      r: 3 + Math.random() * 4, c: rand(cols), a: Math.random() * 6, va: (Math.random() - .5) * .35 }));
+    let t = 0; cancelAnimationFrame(fxRaf);
+    (function step() {
+      ctx.clearRect(0, 0, W, H); t++;
+      ps.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = Math.max(0, 1 - t / 120);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore(); });
+      if (t < 120) fxRaf = requestAnimationFrame(step); else ctx.clearRect(0, 0, W, H);
+    })();
   }
 
   function goSetup() { clearInterval(timerId); timerRunning = false; playing = false; releaseWake(); renderSetup(); show("setup"); }
 
   // ---------- events ----------
-  $("playersMinus").addEventListener("click", () => { if (settings.players > MIN_PLAYERS) { settings.players--; settings.impostors = clamp(settings.impostors, 1, maxImpostors()); renderSetup(); save(); } });
-  $("playersPlus").addEventListener("click", () => { if (settings.players < MAX_PLAYERS) { settings.players++; renderSetup(); save(); } });
+  $("playersMinus").addEventListener("click", () => setPlayers(settings.players - 1));
+  $("playersPlus").addEventListener("click", () => setPlayers(settings.players + 1));
   $("impMinus").addEventListener("click", () => { if (settings.impostors > 1) { settings.impostors--; renderSetup(); save(); } });
   $("impPlus").addEventListener("click", () => { if (settings.impostors < maxImpostors()) { settings.impostors++; renderSetup(); save(); } });
   $("hintToggle").addEventListener("change", (e) => { settings.hint = e.target.checked; save(); });
+  $("partyToggle").addEventListener("change", (e) => { settings.party = e.target.checked; renderSetup(); save(); });
   $("modeSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; settings.mode = b.dataset.mode; renderSetup(); save(); });
   $("clueSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; settings.clueRounds = +b.dataset.c; renderSetup(); save(); });
   $("timerSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; settings.timerMin = +b.dataset.min; renderSetup(); save(); });
   $("catHead").addEventListener("click", () => { $("catCollapse").classList.toggle("open"); $("catCaret").classList.toggle("open"); });
   $("namesHead").addEventListener("click", () => { $("namesCollapse").classList.toggle("open"); $("namesCaret").classList.toggle("open"); });
-  $("catAll").addEventListener("click", () => { settings.cats = new Set(CATEGORIES.map(c => c.id)); renderSetup(); save(); });
-  $("catNone").addEventListener("click", () => { settings.cats = new Set(); renderSetup(); save(); });
+  $("packs").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const p = b.dataset.pack;
+    settings.cats = new Set(CATEGORIES.filter(c => p === "all" || (p === "fun") === !!c.fun).map(c => c.id));
+    renderSetup(); save();
+  });
   $("startBtn").addEventListener("click", startSession);
 
   const card = $("card");
@@ -758,6 +1003,7 @@
 
   // ---------- init ----------
   load(); buildChips(); renderSetup();
+  $("tagline").textContent = rand(TAGLINES);
 })();
 </script>
 </html>
