@@ -32,6 +32,7 @@
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  button, label, input { touch-action: manipulation; }
   html, body { height: 100%; margin: 0; }
 
   body {
@@ -489,7 +490,14 @@
     { id:"muzyka", emoji:"🎵", name:"Muzyka", fun:true, words:["Taylor Swift","Sanah","Dawid Podsiadło","Quebonafide","Taco Hemingway","Mata","Doda","Zenek Martyniuk","Eurowizja","Open'er","Disco polo","Karaoke","Teledysk","Spotify Wrapped","Playlista","DJ","Koncert w deszczu","Gitara przy ognisku","Techno","Rap","Opera","Bad Bunny","Billie Eilish","Ed Sheeran","Queen","Michael Jackson","Akcent – Przekorny los","Dua Lipa","The Weeknd","Słuchawki","Głośnik","Festiwal","Pogo","Bis"] },
     { id:"gwiazdy", emoji:"⭐", name:"Znani ludzie", fun:true, words:["Robert Lewandowski","Iga Świątek","Adam Małysz","Maryla Rodowicz","Magda Gessler","Kuba Wojewódzki","Friz","Robert Kubica","Krzysztof Ibisz","Martyna Wojciechowska","Kim Kardashian","Elon Musk","Cristiano Ronaldo","Messi","Beyoncé","MrBeast","Shakira","Rihanna","Leonardo DiCaprio","Brad Pitt","Margot Robbie","Tom Holland","Keanu Reeves","Gordon Ramsay","Bear Grylls","Kopernik","Maria Skłodowska-Curie","Chopin","Mark Zuckerberg","Steve Jobs","Albert Einstein","Królowa Elżbieta"] },
     { id:"marki", emoji:"🛍️", name:"Marki i sklepy", fun:true, words:["IKEA","Lidl","Biedronka","Żabka","Allegro","Vinted","OLX","McDonald's","KFC","Starbucks","Apple","Samsung","Tesla","Red Bull","Monster","Coca-Cola","Nike","Adidas","Zara","H&M","Uber","Bolt","Glovo","Pyszne.pl","InPost","Orlen","Lego","Nutella","Rossmann","Decathlon","Pepco","Action","Shein","Temu","Duolingo"] },
-    { id:"gry", emoji:"🎮", name:"Gry", fun:true, words:["Minecraft","FIFA","GTA","Counter-Strike","League of Legends","Fortnite","Among Us","Wiedźmin 3","The Sims","Mario Kart","Pokémon","Tetris","Snake na Nokii","Monopoly","Uno","Jenga","Kalambury","Państwa-miasta","Twister","Chińczyk","Poker","Scrabble","Statki","Mafia","Prawda czy wyzwanie","PlayStation","Pegasus","Tamagotchi","Kółko i krzyżyk","Makao","Roblox","Angry Birds","Subway Surfers","Simsy"] },
+    { id:"gry", emoji:"🎮", name:"Gry", fun:true, words:["Minecraft","FIFA","GTA","Counter-Strike","League of Legends","Fortnite","Among Us","Wiedźmin 3","The Sims","Mario Kart","Pokémon","Tetris","Snake na Nokii","Monopoly","Uno","Jenga","Kalambury","Państwa-miasta","Twister","Chińczyk","Poker","Scrabble","Statki","Mafia","Prawda czy wyzwanie","PlayStation","Pegasus","Tamagotchi","Kółko i krzyżyk","Makao","Roblox","Angry Birds","Subway Surfers"] },
+
+    { id:"wymowki", emoji:"🙄", name:"Wymówki", fun:true, words:["Korki","Rozładowany telefon","Pies zjadł zadanie","Budzik nie zadzwonił","„Już jadę”","„Pięć minut”","Migrena","Spóźniony pociąg","Wi-Fi nie działa","Czekam na kuriera","Jutro mam kolosa","Nie mam kasy","Jestem na diecie","„Wpadnę później”","Nie słyszałem dzwonka","Zasnąłem","Myślałem, że to jutro","Babcia ma urodziny","Nie widziałem wiadomości","Coś mnie bierze"] },
+    { id:"rodzice", emoji:"👩‍👦", name:"Teksty rodziców", fun:true, words:["„Zapytaj taty”","„Bo ja tak mówię”","„Załóż czapkę”","„Zamknij lodówkę”","„Prąd nie jest za darmo”","„Kiedyś to były czasy”","„Odezwij się czasem”","„Zjadłeś coś?”","„Mamy w domu jedzenie”","„O której wrócisz?”","„Jeszcze zobaczymy”","„A jak koledzy skoczą z mostu?”","„Nie jestem twoją służącą”","„Posprzątaj pokój”","„Za moich czasów”","„Zgaś światło”","„Ciągle w tym telefonie”","„Mama ci mówiła”","„Jak będziesz na swoim”","„Ubierz się cieplej”"] },
+    { id:"znajomi", emoji:"🫂", name:"Typy znajomych", fun:true, words:["Wiecznie spóźniony","Kierowca grupy","DJ z telefonu","Śpi na kanapie","Fotograf grupy","Zna wszystkich","Filozof o 3 w nocy","Wiecznie głodny","Znika bez pożegnania","Gość z gitarą","Organizator","Nigdy nie ma gotówki","„Jeszcze jeden i idę”","Pisze do byłej","Plotkara","Mama grupy","Ten, co wszystko wie","Wiecznie na diecie","Ten od memów","Ten, co nie odpisuje"] },
+    { id:"silka", emoji:"💪", name:"Siłka i dieta", fun:true, words:["Białko","Kreatyna","Dzień nóg","Pompa","Selfie na siłce","Trener personalny","Karnet od stycznia","Zakwasy","Bieżnia","Sztanga","Hantle","Dieta pudełkowa","Cheat meal","10 000 kroków","Batonik proteinowy","Trening z YouTube","Liczenie kalorii","Masa","Redukcja","Szejker"] },
+    { id:"rodzina", emoji:"🍗", name:"Rodzinny obiad", fun:true, words:["„Kiedy ślub?”","„Kiedy dzieci?”","„Jak w pracy?”","Babcia pakuje słoiki","Kuzyn z Anglii","Zdjęcia z dzieciństwa","Dokładka","Plotki o sąsiadach","Telewizor na cały regulator","Kłótnia o pilota","Ciasto od cioci","Pies pod stołem","Toast za zdrowie","Wujek wie wszystko","„Ale schudłeś!”","„Ale urosłeś!”","Kompot z wiśni","Zmywanie po obiedzie","Drzemka po rosole","Pożegnanie trwające godzinę"] },
+    { id:"prezenty", emoji:"🎁", name:"Najgorsze prezenty", fun:true, words:["Skarpetki","Kalendarz z firmy","Zestaw z Rossmanna","Bon do Empiku","Świeczka zapachowa","Kubek z napisem","Ramka na zdjęcia","Krawat","Perfumy z bazaru","Ręcznik z imieniem","Breloczek z wakacji","Puzzle 1000 elementów","Bombonierka z drugiej ręki","Koszulka z dowcipem","Kaktus","Kapcie","Kasa w kopercie","Książka kucharska","Figurka anioła","Słoik domowego dżemu"] },
 
     { id:"zwierzeta", emoji:"🐾", name:"Zwierzęta", words:["Słoń","Pingwin","Krokodyl","Wiewiórka","Jeż","Delfin","Nietoperz","Żyrafa","Ośmiornica","Chomik","Sowa","Rekin","Motyl","Ślimak","Kangur","Panda","Wilk","Foka","Bóbr","Meduza","Papuga","Żaba","Leniwiec","Kapibara","Alpaka","Flaming","Szop pracz","Komar","Karaluch","Mops","Kot sąsiadów","Gołąb","Lama","Hipopotam","Pies na spacerze"] },
     { id:"jedzenie", emoji:"🍕", name:"Jedzenie", words:["Pizza hawajska","Sushi","Naleśniki","Lody","Kebab","Pierogi ruskie","Czekolada","Arbuz","Awokado","Spaghetti","Hamburger","Pomidorówka","Popcorn","Ser pleśniowy","Ketchup","Kawa","Bigos","Żurek","Gofry","Chipsy","Zapiekanka","Ramen","Schabowy","Mielony","Gołąbki","Flaki","Placki ziemniaczane","Oscypek","Obwarzanek","Pączek","Sernik","Szarlotka","Tiramisu","Ptasie mleczko","Prince Polo","Tymbark","Frytki","Nuggetsy","Tosty","Jajecznica","Owsianka","Hummus","Tortilla"] },
@@ -541,7 +549,9 @@
     ["Kalambury","Państwa-miasta"],["PlayStation","Xbox"],["Tamagotchi","Pegasus"],
     ["Choinka","Palma wielkanocna"],["Wigilia","Wielkanoc"],["Sylwester","Andrzejki"],["Mikołaj","Zajączek"],
     ["Halloween","Prima aprilis"],["Urodziny","Imieniny"],["Janusz","Grażyna"],["Działka","Ogródek"],
-    ["Współlokator","Sąsiad"],["Pralka","Zmywarka"],["Odkurzacz","Mop"],["Zakupy","Sprzątanie"]
+    ["Współlokator","Sąsiad"],["Pralka","Zmywarka"],["Odkurzacz","Mop"],["Zakupy","Sprzątanie"],
+    ["Dzień nóg","Dzień klaty"],["Białko","Kreatyna"],["Kalendarz z firmy","Kubek z napisem"],["Skarpetki","Kapcie"],
+    ["Wiecznie spóźniony","Wiecznie głodny"],["„Kiedy ślub?”","„Kiedy dzieci?”"],["Korki","Spóźniony pociąg"],["Mama grupy","Organizator"]
   ];
 
   const TAGLINES = [
@@ -647,7 +657,7 @@
 
   // ---------- helpers ----------
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
-  function maxImpostors() { return Math.max(1, settings.players - 1); }
+  function maxImpostors() { return Math.max(1, Math.floor((settings.players - 1) / 2)); }
   const recImp = (p) => p <= 5 ? 1 : p <= 9 ? 2 : 3;
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
   function show(name) { Object.values(screens).forEach(s => s.classList.remove("active")); screens[name].classList.add("active"); screens[name].scrollTop = 0; }
@@ -774,6 +784,8 @@
     const idx = shuffle(Array.from({ length: settings.players }, (_, i) => i));
     state.impostorSet = new Set(idx.slice(0, settings.impostors));
     state.turnOrder = shuffle(Array.from({ length: settings.players }, (_, i) => i));
+    const firstCrew = state.turnOrder.findIndex(i => !state.impostorSet.has(i));
+    if (firstCrew > 0) state.turnOrder = state.turnOrder.slice(firstCrew).concat(state.turnOrder.slice(0, firstCrew));
     state.current = 0;
     playing = true; requestWake(); buildProgress();
     $("roundTag").textContent = "R" + state.roundNo;
@@ -810,13 +822,18 @@
     }
     $("secret").innerHTML = secret;
     const last = state.current + 1 >= settings.players;
-    $("advanceBtn").textContent = last ? "Wszyscy widzieli — dyskusja →" : `Przekaż: ${nameOf(state.current + 1)} →`;
+    state.seen = false;
+    $("advanceBtn").disabled = true;
+    $("advanceBtn").dataset.label = last ? "Wszyscy widzieli — odkładamy telefon →" : `Przekaż: ${nameOf(state.current + 1)} →`;
+    $("advanceBtn").textContent = "Najpierw zobacz swoją kartę ☝️";
   }
 
-  function beginHold(e) { e.preventDefault(); const c = $("card"); c.classList.add("holding"); $("holdCue").style.opacity = 0; clearTimeout(armTimer); armTimer = setTimeout(() => { c.classList.add("armed"); buzz(10); }, ARM_MS); }
+  function beginHold(e) { e.preventDefault(); const c = $("card"); c.classList.add("holding"); $("holdCue").style.opacity = 0; clearTimeout(armTimer); armTimer = setTimeout(() => { c.classList.add("armed"); buzz(10); markSeen(); }, ARM_MS); }
+  function markSeen() { if (state.seen) return; state.seen = true; const b = $("advanceBtn"); b.disabled = false; b.textContent = b.dataset.label; }
   function endHold() { const c = $("card"); clearTimeout(armTimer); c.classList.remove("holding", "armed"); $("holdCue").style.opacity = ""; }
 
   function advance() {
+    if (!state.seen) return;
     endHold();
     if (state.current + 1 < settings.players) { state.current++; buzz(12); renderPlayer(); }
     else { playing = false; releaseWake(); renderDiscussion(); show("discussion"); }
@@ -1017,7 +1034,7 @@
   card.addEventListener("pointercancel", endHold);
   card.addEventListener("contextmenu", (e) => e.preventDefault());
   $("advanceBtn").addEventListener("click", advance);
-  $("closeBtn").addEventListener("click", goSetup);
+  $("closeBtn").addEventListener("click", () => { if (confirm("Przerwać rundę? Role zostaną rozlosowane od nowa.")) goSetup(); });
   $("toVoteBtn").addEventListener("click", renderVote);
   $("newRoundBtn").addEventListener("click", startRound);
   $("solveBtn").addEventListener("click", () => {

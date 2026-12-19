@@ -10,6 +10,10 @@ Użytkownik dodaje stronę w Safari do ekranu początkowego (ikona = base64 `app
 - Odsłanianie = przytrzymanie karty (`ARM_MS`), przycisk „Przekaż dalej” oddzielony od karty.
 - UI po polsku. Grupa docelowa: ~7 osób, ~23 lata — humor tak, wulgarność/obraźliwe treści nie.
 - Szanuj `prefers-reduced-motion`.
+- Grają offline: każdy odczytuje kartę, telefon idzie na stół, dyskusja i głosowanie na żywo. Ekran po rundzie:
+  „Pokaż rozwiązanie” + „Nowa runda”; głosowanie w apce jest tylko opcją.
+- Impostorów zawsze mniej niż połowa (`maxImpostors`), impostor nigdy nie zaczyna mówić, „Przekaż dalej” odblokowuje
+  się dopiero po odsłonięciu karty.
 
 ## Struktura JS
 - `CATEGORIES` (`fun:true` = pakiet 🍻 Imprezowe), `PAIRS` (tryb Undercover), teksty: `TAGLINES`, `IMP_QUIPS`,
