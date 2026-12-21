@@ -10,6 +10,12 @@ Użytkownik dodaje stronę w Safari do ekranu początkowego (ikona = base64 `app
 - Odsłanianie = przytrzymanie karty (`ARM_MS`), przycisk „Przekaż dalej” oddzielony od karty.
 - UI po polsku. Grupa docelowa: ~7 osób, ~23 lata — humor tak, wulgarność/obraźliwe treści nie.
 - Szanuj `prefers-reduced-motion`.
+- Karta impostora i karty drużyny mają TEN SAM układ i kolor (label / duże słowo / tag) — bez ✅, 🕵️, fioletu/mięty,
+  bez cytatów dodatkowych. Dekoracyjne emoji są szarościowe (`filter: grayscale`); nic czerwonego.
+- Licznik odsłonięć (`state.views`): liczy się przytrzymanie ≥ ARM_MS+SEE_MS; widoczny pod kartą, w pasku postępu
+  i na ekranie „Odłóżcie telefon”. Blokada HANDOFF_MS po zmianie gracza. Runda jest zapisywana (`impostor.round.v1`).
+- Losowanie ról jest uczciwe (`drawRoles`): kto dawno nie był impostorem / nie zaczynał, ma większą szansę
+  (historia w `impostor.fair.v1`).
 - Impostorów zawsze mniej niż połowa (`maxImpostors`), impostor nigdy nie zaczyna mówić, „Przekaż dalej” odblokowuje
   się dopiero po odsłonięciu karty.
 
